@@ -1,0 +1,3 @@
+cadquery
+manifold3d
+numpy

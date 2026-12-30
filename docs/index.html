@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-t>Centaurink, the Centauri Carbon 2 draws with a pen</title>
+    <meta
+      name="description"
+      content="A fully 3D-printed pen holder and a G-code generator that turn the Elegoo Centauri Carbon 2 into a pen plotter. 3D demo, STL files and source code."
+      data-ta="content"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Centaurink, the Centauri Carbon 2 draws with a pen" />
+    <meta
+      property="og:description"
+      content="A fully 3D-printed pen holder and a G-code generator that turn the Elegoo Centauri Carbon 2 into a pen plotter. 3D demo, STL files and source code."
+    />
+    <meta property="og:url" content="https://aureltyson.github.io/centaurink/" />
+    <meta property="og:image" content="https://aureltyson.github.io/centaurink/img/demo.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340d6'/%3E%3Cpath d='M16 27l-5-9 2-12h6l2 12z' fill='%23fff'/%3E%3Cpath d='M16 27l-5-9h10z' fill='%23ff6a2b'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #0c1022);
+        --ink: light-dark(#10142b, #eef0fb);
+        --soft: light-dark(#545a78, #a9b0d0);
+        --line: light-dark(#d5d9ea, #2b3358);
+        --cobalt: light-dark(#2340d6, #1a2f9e);
+        --link: light-dark(#2340d6, #9fb0ff);
+        --orange: #ff6a2b;
+        --tint: light-dark(#eef1ff, #141a38);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      .nw {
+        white-space: nowrap;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 'Schibsted Grotesk',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 50px);
+        line-height: 1.05;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(25px, 3.2vw, 34px);
+        line-height: 1.1;
+        font-weight: 800;
+        margin: 0 0 14px;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+      h3 {
+        font-size: 19px;
+        line-height: 1.25;
+        margin: 0 0 6px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 66ch;
+      }
+      a {
+        color: var(--link);
+      }
+      .band {
+        padding: clamp(32px, 5vw, 68px) max(5vw, 16px);
+      }
+      .in {
+        max-width: 1180px;
+        margin: auto;
+      }
+      .tint {
+        background: var(--tint);
+      }
+      button {
+        font:
+          500 16px/1 'Schibsted Grotesk',
+          system-ui,
+          sans-serif;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 0;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 2px;
+      }
+      @media (max-width: 600px) {
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: block;
+          padding: 14px 0;
+        }
+        .stack td {
+          display: block;
+          width: auto !important;
+          border: 0 !important;
+          padding: 2px 0 !important;
+        }
+        .stack td:nth-child(3)::before {
+          content: 'Workaround: ';
+          font-weight: 700;
+        }
+        :lang(fr) .stack td:nth-child(3)::before {
+          content: 'Parade : ';
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      #top {
+        background: var(--cobalt);
+        color: #fff;
+      }
+      #top .head {
+        padding: clamp(14px, 2vw, 22px) max(5vw, 16px) 10px;
+      }
+      #top nav {
+        max-width: 1180px;
+        margin: 0 auto clamp(18px, 2.6vw, 34px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 22px;
+      }
+      #top nav b {
+        font-size: 20px;
+        font-weight: 800;
+        margin-right: auto;
+      }
+      #top nav a {
+        color: #fff;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      #top .lang {
+        display: flex;
+      }
+      #top .lang a {
+        min-width: 40px;
+        justify-content: center;
+        text-decoration: none;
+        opacity: 0.75;
+      }
+      #top .lang a[aria-current] {
+        opacity: 1;
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      #top nav .cta {
+        background: var(--orange);
+        color: #1d0b00;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 0 16px;
+        border-radius: 8px;
+      }
+      #top .head .in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 14px 48px;
+        align-items: end;
+      }
+      #top p {
+        margin: 0;
+        font-size: 17px;
+        color: #e6eaff;
+      }
+      #v {
+        position: relative;
+        height: min(66vh, 600px);
+        min-height: 400px;
+        overflow: hidden;
+        touch-action: pan-y;
+      }
+      #v canvas {
+        display: block;
+        position: absolute;
+        inset: 0;
+      }
+      #lab {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #lab svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #lab span {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: #10142b;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        padding: 7px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      #msg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+      #bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        align-items: center;
+        padding: 14px max(5vw, 16px) 22px;
+        justify-content: center;
+      }
+      .seg {
+        display: flex;
+        background: #ffffff26;
+        border-radius: 10px;
+        padding: 3px;
+      }
+      .seg button {
+        background: none;
+        color: #fff;
+        padding: 0 14px;
+      }
+      .seg button[aria-pressed='true'] {
+        background: #fff;
+        color: #10142b;
+      }
+      #go {
+        background: #fff;
+        color: #10142b;
+        font-weight: 700;
+      }
+      #bar label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      #bar input {
+        accent-color: var(--orange);
+      }
+      #hd {
+        width: 20px;
+        height: 20px;
+      }
+      #di {
+        width: 130px;
+      }
+      #ax {
+        min-width: 15ch;
+        color: #e6eaff;
+      }
+      @media (max-width: 760px) {
+        #top .head .in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #v {
+          height: 56vh;
+        }
+        .seg {
+          width: 100%;
+        }
+        .seg button {
+          flex: 1;
+          padding: 0 6px;
+        }
+      }
+    </style>
+    <header id="top">
+      <div class="head">
+        <nav>
+          <b>Centaurink</b
+          ><span class="lang"
+            ><a href="?lang=en" data-lang="en" lang="en">EN</a><a href="?lang=fr" data-lang="fr" lang="fr">FR</a></span
+          ><a href="https://github.com/AurelTyson/centaurink" data-t>Source code</a
+          ><a class="cta" href="app/" data-t>Make a drawing</a>
+        </nav>
+        <div class="in">
+          <h1 data-t>The Centauri <span class="nw">Carbon 2</span> can draw with a pen</h1>
+          <p data-t>
+            Three parts printed in PETG, no screw or nut to buy, and an online G-code generator. The holder goes on by
+            hand after homing and comes off before any print.
+          </p>
+        </div>
+      </div>
+      <div
+        id="v"
+        role="img"
+        aria-label="3D preview: the pen holder fitted on the Centauri Carbon 2 toolhead, above an A5 sheet"
+        data-ta="aria-label"
+      >
+        <div id="msg" data-t>Loading the 3D model…</div>
+        <div id="lab"></div>
+      </div>
+      <div id="bar">
+        <div class="seg" id="seg">
+          <button data-m="mount" aria-pressed="true" data-t>Fitted</button
+          ><button data-m="explode" aria-pressed="false" data-t>Exploded</button
+          ><button data-m="print" aria-pressed="false" data-t>To print</button>
+        </div>
+        <button id="go" data-t>Start a drawing</button>
+        <label for="hd"><input type="checkbox" id="hd" checked /><span data-t>Show the head</span></label>
+        <label for="di"
+          ><span data-t>Pen</span> <input type="range" id="di" min="7" max="10.5" step="0.5" value="9" /><output
+            id="ax"
+          ></output
+        ></label>
+      </div>
+    </header>
+
+    <style>
+      #fig .in {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr 1fr;
+        gap: 26px 32px;
+      }
+      #fig b {
+        display: block;
+        white-space: nowrap;
+        font-size: clamp(22px, 2.9vw, 34px);
+        line-height: 1.05;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+      #fig span {
+        color: var(--soft);
+      }
+      @media (max-width: 760px) {
+        #fig .in {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+    <section class="band" id="fig">
+      <div class="in">
+        <div><b>256 × 205 mm</b><span data-t>of drawing area with a 9 mm pen</span></div>
+        <div><b data-t>0 supports</b><span data-t>needed to print the three parts</span></div>
+        <div><b>5 mm</b><span data-t>between nozzle and sheet while drawing</span></div>
+        <div><b data-t>0 screws</b><span data-t>to buy: the thumbscrew is printed too</span></div>
+      </div>
+    </section>
+
+    <style>
+      #trap table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      #trap th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--soft);
+        padding: 0 20px 10px 0;
+      }
+      #trap td {
+        border-top: 1px solid var(--line);
+        padding: 14px 20px 14px 0;
+        vertical-align: top;
+      }
+      #trap td:first-child {
+        font-weight: 700;
+        width: 32%;
+      }
+      #trap tr {
+        border-top: 1px solid var(--line);
+      }
+    </style>
+    <section class="band tint" id="trap">
+      <div class="in">
+        <h2 data-t>Five firmware behaviours to work around</h2>
+        <p data-t>
+          Found in the code published by Elegoo. The printer understands Klipper syntax, so the drawing itself is easy:
+          the tricky parts come before and after.
+        </p>
+        <table class="stack">
+          <thead>
+            <tr>
+              <th data-t>What the printer does</th>
+              <th data-t>What would happen</th>
+              <th data-t>Workaround</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-t>X/Y homing runs into the front left end stop</td>
+              <td data-t>The holder would touch the door and shift the origin</td>
+              <td data-t>Home without the holder</td>
+            </tr>
+            <tr>
+              <td data-t>Z homing happens at the very back, with the bed rising</td>
+              <td data-t>The pen, lower than the nozzle, would be crushed</td>
+              <td data-t>Home without the pen</td>
+            </tr>
+            <tr>
+              <td data-t><code>G28</code> heats the nozzle to 140 °C</td>
+              <td data-t>A hot nozzle 5 mm from the paper</td>
+              <td data-t>Wait for it to cool before placing the sheet</td>
+            </tr>
+            <tr>
+              <td data-t>Resuming after a pause sends the head to the waste bin</td>
+              <td data-t>A needless trip above the drawing, and maybe some heating</td>
+              <td data-t>Separate files instead of a pause</td>
+            </tr>
+            <tr>
+              <td data-t>A sensor detects a removed cover</td>
+              <td data-t>An alert and a blocked resume</td>
+              <td data-t>The holder slips over the cover, which stays on</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <style>
+      #gap .g {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .r {
+        margin: 0 0 20px;
+      }
+      .r div {
+        height: 26px;
+        border-radius: 3px;
+        background: var(--cobalt);
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .r.o div {
+        background: var(--orange);
+      }
+      .r b {
+        margin-left: calc(100% + 10px);
+        white-space: nowrap;
+        font-size: 18px;
+      }
+      #zone svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #zone text {
+        font:
+          500 11px 'Schibsted Grotesk',
+          system-ui,
+          sans-serif;
+        fill: var(--ink);
+      }
+      @media (max-width: 760px) {
+        #gap .g {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <section class="band" id="gap">
+      <div class="in g">
+        <div>
+          <h2 data-t>Fitted too early, the holder would hit the door</h2>
+          <p data-t>
+            With the head all the way to the front, there is very little room ahead of the cover. While drawing, the
+            head stays further back and the thumbscrew keeps clear of the door.
+          </p>
+          <div class="r" style="padding-top: 8px">
+            <span data-t>Free space between cover and door</span>
+            <div style="width: 14.4%"><b data-t>6 to 8 mm</b></div>
+          </div>
+          <div class="r o">
+            <span data-t>How far the thumbscrew sticks out from the cover</span>
+            <div style="width: 66.6%"><b>37 mm</b></div>
+          </div>
+          <div class="r">
+            <span data-t>Clearance to the door while drawing</span>
+            <div style="width: 37.8%"><b data-t>20 to 22 mm</b></div>
+          </div>
+          <p data-t>
+            At the back, the arms stop 4.6 mm before the blocks that carry the X axis. That is what limits their length.
+          </p>
+        </div>
+        <div id="zone">
+          <h2 data-t>A5 fits whole, A4 does not</h2>
+          <p data-t>The pen sits 51 mm ahead of the nozzle, so it cannot reach the strip at the back of the bed.</p>
+          <svg
+            viewBox="-24 -6 304 286"
+            role="img"
+            aria-label="256 mm bed seen from above: reachable area of 256 by 205 mm, a landscape A5 sheet inside it, an A4 sheet that sticks out on the sides"
+            data-ta="aria-label"
+          >
+            <defs>
+              <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0V7" stroke="var(--soft)" stroke-width="1.2" opacity=".55" />
+              </pattern>
+            </defs>
+            <rect width="256" height="256" rx="4" fill="var(--tint)" stroke="var(--soft)" />
+            <rect width="256" height="51" fill="url(#h)" />
+            <rect x="58" y="16" width="140" height="19" rx="3" fill="var(--bg)" />
+            <text x="128" y="29" text-anchor="middle" data-t>Out of the pen’s reach</text>
+            <rect y="51" width="256" height="205" fill="var(--cobalt)" opacity=".16" />
+            <rect x="23" y="79.5" width="210" height="148" fill="#fff" stroke="var(--cobalt)" stroke-width="1.5" />
+            <path id="ros" fill="none" stroke="#2340d6" stroke-width=".8" />
+            <text x="29" y="93" style="fill: #10142b">A5</text>
+            <rect
+              x="-20.5"
+              y="48.5"
+              width="297"
+              height="210"
+              fill="none"
+              stroke="var(--orange)"
+              stroke-width="1.5"
+              stroke-dasharray="6 4"
+            />
+            <text x="2" y="65">A4</text>
+            <text x="128" y="274" text-anchor="middle" data-t>Front of the printer</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      #parts .g {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px;
+      }
+      #parts .p {
+        border-top: 6px solid var(--c);
+        padding-top: 16px;
+        display: flex;
+        flex-direction: column;
+      }
+      #parts dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 4px 14px;
+        margin: 0 0 18px;
+      }
+      #parts dt {
+        color: var(--soft);
+      }
+      #parts dd {
+        margin: 0;
+      }
+      #parts .p > p {
+        flex: 0 0 auto;
+      }
+      .dl {
+        background: var(--ink);
+        color: var(--bg);
+        margin-top: auto;
+        align-self: start;
+      }
+      a.src {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      #say {
+        min-height: 1.5em;
+        margin-top: 14px;
+        color: var(--soft);
+      }
+      @media (max-width: 1000px) {
+        #parts .g {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        #parts .g {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      #all {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+    <section class="band tint" id="parts">
+      <div class="in">
+        <h2 data-t>Four files, starting with the gauge</h2>
+        <p data-t>
+          Settings to start with: PETG, 0.2 mm layers, 4 walls, 30% infill, but 100% for the thumbscrew. No supports.
+          Weights are maximums, worked out for solid parts.
+        </p>
+        <div class="g">
+          <div class="p" style="--c: var(--soft)">
+            <h3 data-t>Test gauge</h3>
+            <p data-t>The top 16 mm of the clamp. It checks the fit on your cover for next to nothing.</p>
+            <dl>
+              <dt data-t>Size</dt>
+              <dd>68 × 43 × 16 mm</dd>
+              <dt data-t>Weight</dt>
+              <dd data-t>14 g at most</dd>
+              <dt data-t>Position</dt>
+              <dd data-t>upside down, top on the bed</dd>
+            </dl>
+            <button class="dl" data-f="gauge" data-t>Download the STL</button>
+          </div>
+          <div class="p" style="--c: #ff6a2b">
+            <h3 data-t>Clamp</h3>
+            <p data-t>
+              It caps the cover. Two pads grip the fixed shell behind the magnetic cover, so that taking the clamp off
+              does not pull the cover away.
+            </p>
+            <dl>
+              <dt data-t>Size</dt>
+              <dd>68 × 44 × 94 mm</dd>
+              <dt data-t>Weight</dt>
+              <dd data-t>31 g at most</dd>
+              <dt data-t>Position</dt>
+              <dd data-t>upside down, top on the bed</dd>
+            </dl>
+            <button class="dl" data-f="clamp" data-t>Download the STL</button>
+          </div>
+          <div class="p" style="--c: #ffd23f">
+            <h3 data-t>Carriage</h3>
+            <p data-t>
+              It slides on the rail of the clamp. Its V centres pens from 7 to 10.5 mm. The thread for the thumbscrew is
+              printed in it.
+            </p>
+            <dl>
+              <dt data-t>Size</dt>
+              <dd>26 × 24 × 46 mm</dd>
+              <dt data-t>Weight</dt>
+              <dd data-t>26 g at most</dd>
+              <dt data-t>Position</dt>
+              <dd data-t>upright, as in use</dd>
+            </dl>
+            <button class="dl" data-f="carriage" data-t>Download the STL</button>
+          </div>
+          <div class="p" style="--c: #2fc48d">
+            <h3 data-t>Thumbscrew</h3>
+            <p data-t>
+              Its large 12 mm thread, with a 3 mm pitch, tightens with two fingers and pushes the pen into the V.
+            </p>
+            <dl>
+              <dt data-t>Size</dt>
+              <dd>Ø 24 × 19 mm</dd>
+              <dt data-t>Weight</dt>
+              <dd>5 g</dd>
+              <dt data-t>Position</dt>
+              <dd data-t>thread up</dd>
+            </dl>
+            <button class="dl" data-f="screw" data-t>Download the STL</button>
+          </div>
+        </div>
+        <p id="say" role="status"></p>
+        <div id="all">
+          <button class="dl" data-f="plate" data-t>The three parts on one plate (STL)</button
+          ><a class="dl src" href="https://github.com/AurelTyson/centaurink/tree/main/hardware" data-t
+            >Parametric model and STL files on GitHub</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <style>
+      #run ol {
+        list-style: none;
+        margin: 22px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px;
+      }
+      #run li {
+        border-top: 3px solid var(--ink);
+        padding-top: 12px;
+      }
+      #run li:last-child {
+        border-color: var(--orange);
+      }
+      #run small {
+        display: block;
+        font-size: 14px;
+        color: var(--soft);
+        margin-bottom: 8px;
+      }
+      #run p {
+        margin: 0;
+      }
+      @media (max-width: 900px) {
+        #run ol {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 18px;
+        }
+      }
+    </style>
+    <section class="band" id="run">
+      <div class="in">
+        <h2 data-t>One drawing, from homing to removal</h2>
+        <p data-t>The files come from the <a href="app/">G-code generator</a>.</p>
+        <ol>
+          <li>
+            <h3 data-t>Get ready</h3>
+            <small data-t>Files 1 and 2</small>
+            <p data-t>Homing without the holder, nozzle cooled, bed lowered, then a dry run.</p>
+          </li>
+          <li>
+            <h3 data-t>Fit</h3>
+            <small data-t>By hand</small>
+            <p data-t>
+              Tape the sheet down, slip the clamp on from the front, slide the carriage in from the top of the rail.
+            </p>
+          </li>
+          <li>
+            <h3 data-t>Adjust</h3>
+            <small data-t>File 3</small>
+            <p data-t>
+              The nozzle stops 7 mm above the paper. Slide the pen down to the sheet, then tighten the thumbscrew.
+            </p>
+          </li>
+          <li>
+            <h3 data-t>Draw</h3>
+            <small data-t>Files 4 and 5</small>
+            <p data-t>
+              One lap around the frame without touching, then the nozzle goes to 5 mm: the carriage rides up 2 mm and
+              its weight presses the tip down. Between strokes, the bed drops 4 mm.
+            </p>
+          </li>
+          <li>
+            <h3 data-t>Take off</h3>
+            <small data-t>By hand</small>
+            <p data-t>Take the holder off before the next homing or print, or it will hit the door.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <style>
+      #todo dl {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 0 32px;
+        margin: 18px 0 0;
+      }
+      #todo dt,
+      #todo dd {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+        margin: 0;
+      }
+      #todo dt {
+        font-weight: 700;
+      }
+      @media (max-width: 760px) {
+        #todo dl {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #todo dd {
+          border: 0;
+          padding-top: 0;
+        }
+        #todo dt {
+          padding-bottom: 4px;
+        }
+      }
+      footer {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      footer p {
+        max-width: 90ch;
+      }
+    </style>
+    <section class="band tint" id="todo">
+      <div class="in">
+        <h2 data-t>Check these before you fit a pen</h2>
+        <dl>
+          <dt data-t>Cover dimensions</dt>
+          <dd data-t>
+            They come from the 3D model published by OpenCentauri. The gauge quickly tells you whether your cover
+            matches. If it does not, measure: 61 mm wide, 37.4 mm from the nozzle to the front face, 106.6 mm from the
+            nozzle tip to the top of the cover.
+          </dd>
+          <dt data-t>Running the files one after another</dt>
+          <dd data-t>
+            According to the published code, a file without <code>G28</code> starts without homing again if a levelling
+            is already saved. Your installed version may differ: do a first dry run, without the holder, with a hand
+            near the stop button.
+          </dd>
+          <dt data-t>Grip of the clamp</dt>
+          <dd data-t>
+            I estimate the grip at about 5 N per arm in PETG, for expected forces under 1 N. If it slips or is too
+            tight, a single parameter in the script fixes it.
+          </dd>
+          <dt data-t>The thread</dt>
+          <dd data-t>
+            The clearance is 0.3 mm. Turn the thumbscrew by hand before you fit the holder. If it is stiff, print it
+            again on its own at 98% in X and Y in the slicer. If it is loose, use 101%.
+          </dd>
+          <dt data-t>PETG under pressure</dt>
+          <dd data-t>
+            It relaxes when it stays clamped for long. Loosen the thumbscrew and take the clamp off between sessions.
+          </dd>
+          <dt data-t>The top lid</dt>
+          <dd data-t>
+            A 140 mm pen stands about 25 mm above the clamp. If the lid gets in its way, take the lid off while you
+            draw.
+          </dd>
+        </dl>
+      </div>
+    </section>
+    <footer class="band">
+      <div class="in">
+        <p data-t>
+          Printer head: simplified mesh taken from
+          <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (GPL-3.0 licence). Printer behaviour:
+          <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>. Hobby project,
+          not affiliated with Elegoo: you use it at your own risk.
+          <a href="https://github.com/AurelTyson/centaurink">Code and models</a> under the GPL-3.0 licence.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="fr.js"></script>
+    <script src="i18n.js"></script>
+    <script>
+      I18N.page();
+    </script>
+    <script src="demo.js"></script>
+  </body>
+</html>

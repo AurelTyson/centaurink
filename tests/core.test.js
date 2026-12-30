@@ -1,0 +1,111 @@
+// Geometry and G-code, without a browser
+const test = require('node:test'),
+  assert = require('node:assert/strict'),
+  fs = require('node:fs'),
+  path = require('node:path');
+globalThis.ClipperLib = require('clipper-lib');
+const app = path.join(__dirname, '../docs/app/'),
+  C = require(app + 'core.js');
+
+const pen = { d: 9, z: 5, lift: 4, vd: 50, vt: 150, acc: 1500, ox: 0, oy: 0 },
+  A5 = { w: 210, h: 148, x: 23, y: 28, m: 5 },
+  SHEETS = {
+    A5,
+    'A5 portrait': { w: 148, h: 210, x: 54, y: 0, m: 5 },
+    'larger than the bed': { w: 300, h: 300, x: 0, y: 0, m: 0 },
+  };
+const program = (lines) => lines.join('\n');
+
+test('reads SVG paths and transforms', () => {
+  const p = C.flatten('M0 0h10v10H0zm20 0a5 5 0 1010 0 5 5 0 10-10 0M1-1.5.5.5');
+  assert.equal(p.length, 3);
+  assert.ok(Math.abs(C.bounds([p[1].p])[2] - 30) < 0.05);
+  assert.deepEqual(
+    C.matrix('translate(10 5) rotate(90) scale(2)').map((v) => +v.toFixed(3) + 0),
+    [0, 2, -2, 0, 10, 5],
+  );
+});
+
+test('hatches and merges shapes', () => {
+  const box = [
+      [0, 0],
+      [20, 0],
+      [20, 10],
+      [0, 10],
+      [0, 0],
+    ],
+    other = [
+      [10, 5],
+      [30, 5],
+      [30, 15],
+      [10, 15],
+      [10, 5],
+    ];
+  const h = C.hatch([box], 1, 0);
+  assert.equal(h.length, 1);
+  assert.ok(Math.abs(C.len(h[0]) - 209) < 1.5);
+  assert.equal(C.union([box, other]).length, 1);
+});
+
+test('writes accented text with every bundled font', () => {
+  for (const { id } of JSON.parse(fs.readFileSync(app + 'fonts/index.json'))) {
+    const font = JSON.parse(fs.readFileSync(`${app}fonts/${id}.json`)),
+      t = C.text(font, {
+        text: 'Joyeuses fêtes, cœur Àçù !',
+        size: 9,
+        align: 'center',
+        line: 1.2,
+        mode: 'line',
+        gap: 0.5,
+        angle: 45,
+      });
+    assert.equal([...t.missing].join(''), '', id);
+    assert.ok(t.polys.length > 20, id);
+  }
+});
+
+test('refuses unsafe G-code', () => {
+  for (const bad of ['G90\nG1 Z1', 'G90\nG1 X300 Y10', 'G1 Z9\nG1 X10 Y10 E2', 'M104 S200', 'G28', 'G1 X10 Y10'])
+    assert.throws(() => C.verify(bad), undefined, bad);
+});
+
+for (const [name, sheet] of Object.entries(SHEETS))
+  test('keeps the pen inside the bed: ' + name, () => {
+    const big = [
+        [
+          [-50, -50],
+          [400, 400],
+        ],
+        [
+          [-50, 100],
+          [400, 100],
+        ],
+      ],
+      { strokes, cut } = C.plan(big, sheet, pen);
+    assert.equal(cut, 2);
+    C.verify(program(C.G.prepare()), true);
+    C.verify(program(C.G.dry(sheet, pen)));
+    C.verify(program(C.G.height(sheet, pen)));
+    C.verify(program(C.G.frame(sheet, pen, C.bounds(strokes))));
+    C.verify(program(C.G.draw(sheet, pen, strokes)));
+  });
+
+test('traces a picture in every mode', () => {
+  const w = 300,
+    h = 200,
+    g = new Uint8Array(w * h).fill(240);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const r = Math.hypot(x - 90, y - 100);
+      if (Math.abs(r - 50) < 2.5 || (Math.abs(y - 100) < 2.5 && x > 170 && x < 280)) g[y * w + x] = 20;
+      else if (r < 30) g[y * w + x] = 120;
+    }
+  for (const mode of ['centerline', 'contours', 'tone', 'waves']) {
+    const t = C.trace({ w, h, g }, { mode, thr: 0.3, levels: mode === 'contours' ? 1 : 3, gap: 0.8, min: 5 }, 0.5);
+    assert.ok(t.length > 0, mode);
+    assert.ok(
+      t.every((p) => p.every((q) => Number.isFinite(q[0]) && Number.isFinite(q[1]))),
+      mode,
+    );
+  }
+});

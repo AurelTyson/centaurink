@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-t>Centaurink, G-code generator for pen plotting</title>
+    <meta
+      name="description"
+      content="Draw with a pen on your Elegoo Centauri Carbon 2: lay out a sheet with text, shapes, photos or SVG files, then download the G-code. Everything happens in your browser."
+      data-ta="content"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Centaurink, G-code generator for pen plotting" />
+    <meta
+      property="og:description"
+      content="Draw with a pen on your Elegoo Centauri Carbon 2: lay out a sheet with text, shapes, photos or SVG files, then download the G-code. Everything happens in your browser."
+    />
+    <meta property="og:url" content="https://aureltyson.github.io/centaurink/app/" />
+    <meta property="og:image" content="https://aureltyson.github.io/centaurink/img/app.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340d6'/%3E%3Cpath d='M16 27l-5-9 2-12h6l2 12z' fill='%23fff'/%3E%3Cpath d='M16 27l-5-9h10z' fill='%23ff6a2b'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#fff, #0c1022);
+        --ink: light-dark(#10142b, #eef0fb);
+        --soft: light-dark(#545a78, #a9b0d0);
+        --line: light-dark(#d5d9ea, #2b3358);
+        --cobalt: light-dark(#2340d6, #1a2f9e);
+        --link: light-dark(#2340d6, #9fb0ff);
+        --tint: light-dark(#eef1ff, #171e40);
+        --orange: #ff6a2b;
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 'Schibsted Grotesk',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 1.1;
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: -0.015em;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.2;
+        font-weight: 800;
+        margin: 0 0 12px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 10px;
+      }
+      a {
+        color: var(--link);
+      }
+      small {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font:
+          500 16px/1.2 'Schibsted Grotesk',
+          system-ui,
+          sans-serif;
+        color: inherit;
+      }
+      button {
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 0;
+        cursor: pointer;
+        background: var(--tint);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      input:not([type='range'], [type='checkbox']),
+      select,
+      textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 28px;
+        accent-color: var(--orange);
+        margin: 0;
+      }
+      input[type='checkbox'] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--orange);
+        margin: 0;
+        flex: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 2px;
+      }
+      .go {
+        background: var(--orange);
+        color: #1d0b00;
+        font-weight: 700;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      #app {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 400px;
+        height: 100%;
+      }
+      #stage {
+        background: var(--cobalt);
+        color: #fff;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        height: 100%;
+      }
+      #stage header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 18px;
+        flex-wrap: wrap;
+      }
+      #stage header h1 {
+        flex: 1 1 160px;
+      }
+      #stage h1 a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .lang {
+        display: flex;
+      }
+      .lang a {
+        color: #fff;
+        min-width: 40px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        opacity: 0.75;
+      }
+      .lang a[aria-current] {
+        opacity: 1;
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      #stage button {
+        background: #ffffff24;
+        color: #fff;
+      }
+      #stage button[aria-pressed='true'] {
+        background: #fff;
+        color: #10142b;
+      }
+      #wrap {
+        position: relative;
+        overflow: hidden;
+      }
+      #cv {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        display: block;
+      }
+      #cv.pen {
+        cursor: crosshair;
+      }
+      #note {
+        position: absolute;
+        left: 18px;
+        bottom: 10px;
+        right: 18px;
+        font-size: 15px;
+        pointer-events: none;
+      }
+      #note span {
+        background: #10142b;
+        color: #fff;
+        padding: 7px 11px;
+        border-radius: 7px;
+        display: inline-block;
+      }
+      #sim {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        padding: 12px 18px 16px;
+      }
+      #sim label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      #pos {
+        flex: 1 1 160px;
+      }
+      #stat {
+        flex: 1 1 100%;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      @media (max-width: 560px) {
+        #stage header h1 {
+          flex: 1 1 55%;
+        }
+        #stage header button {
+          flex: 1 1 40%;
+        }
+      }
+      @media (max-width: 900px) {
+        #app {
+          display: block;
+          height: auto;
+        }
+        #stage {
+          height: auto;
+          grid-template-rows: auto min(66vh, 78vw) auto;
+        }
+        #sim {
+          padding-bottom: 20px;
+        }
+      }
+    </style>
+    <div id="app">
+      <section id="stage" aria-label="Sheet" data-ta="aria-label">
+        <header>
+          <h1><a href="../">Centaurink</a></h1>
+          <span class="lang"
+            ><a href="?lang=en" data-lang="en" lang="en">EN</a><a href="?lang=fr" data-lang="fr" lang="fr">FR</a></span
+          ><button id="undo" title="Undo (Ctrl+Z)" data-ta="title" data-t>Undo</button
+          ><button id="redo" title="Redo (Ctrl+Shift+Z)" data-ta="title" data-t>Redo</button>
+        </header>
+        <div id="wrap">
+          <canvas
+            id="cv"
+            tabindex="0"
+            aria-label="Bed seen from above, with the sheet and the drawing. The arrow keys move the selected item."
+            data-ta="aria-label"
+          ></canvas>
+          <div id="note" role="status"></div>
+        </div>
+        <div id="sim">
+          <div id="stat" data-t>Loading the fonts…</div>
+          <button id="play" data-t>Simulate</button
+          ><input
+            type="range"
+            id="pos"
+            min="0"
+            max="1000"
+            value="1000"
+            aria-label="Progress of the drawing"
+            data-ta="aria-label"
+          /><label for="air"><input type="checkbox" id="air" /><span data-t>Travel moves</span></label>
+        </div>
+      </section>
+
+      <style>
+        #panel {
+          overflow-y: auto;
+          height: 100%;
+        }
+        #panel > section {
+          padding: 20px 20px 22px;
+          border-bottom: 1px solid var(--line);
+        }
+        .row {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .g2 {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .g2 > .w {
+          grid-column: 1/-1;
+        }
+        .f > span {
+          display: flex;
+          justify-content: space-between;
+          font-size: 15px;
+          color: var(--soft);
+          margin-bottom: 4px;
+        }
+        .f output {
+          color: var(--ink);
+          font-weight: 700;
+        }
+        .row button {
+          flex: 1 1 100px;
+        }
+        #add button[aria-pressed='true'],
+        .seg button[aria-pressed='true'] {
+          background: var(--cobalt);
+          color: #fff;
+        }
+        #list {
+          list-style: none;
+          margin: 14px 0 0;
+          padding: 0;
+        }
+        #list li {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          border-top: 1px solid var(--line);
+        }
+        #list .n {
+          flex: 1;
+          text-align: left;
+          background: none;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          padding: 0 6px;
+        }
+        #list li.on .n {
+          font-weight: 800;
+          color: var(--link);
+        }
+        #list i {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          flex: none;
+        }
+        #list li > button:not(.n) {
+          background: none;
+          padding: 0 8px;
+          font-size: 15px;
+          color: var(--soft);
+        }
+        .seg {
+          display: flex;
+          gap: 4px;
+          background: var(--tint);
+          border-radius: 9px;
+          padding: 3px;
+        }
+        .seg button {
+          flex: 1;
+          padding: 0 6px;
+          background: none;
+          min-height: 40px;
+          font-size: 15px;
+        }
+        .ink {
+          display: flex;
+          gap: 10px;
+        }
+        .ink button {
+          width: 44px;
+          padding: 0;
+          border-radius: 50%;
+          background: var(--c);
+          border: 3px solid var(--bg);
+          box-shadow: 0 0 0 1px var(--line);
+        }
+        .ink button[aria-pressed='true'] {
+          box-shadow: 0 0 0 3px var(--orange);
+        }
+        #mk {
+          display: block;
+          width: 100%;
+          height: auto;
+          border-radius: 8px;
+          border: 1px solid var(--line);
+          touch-action: none;
+          cursor: crosshair;
+          margin-bottom: 8px;
+        }
+        #fonts {
+          max-height: 340px;
+          overflow-y: auto;
+          border: 1px solid var(--line);
+          border-radius: 8px;
+        }
+        #fonts h3 {
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--soft);
+          margin: 0;
+          padding: 10px 12px 4px;
+        }
+        #fonts button {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          background: none;
+          border-radius: 0;
+          padding: 4px 12px;
+        }
+        #fonts button[aria-pressed='true'] {
+          background: var(--cobalt);
+          color: #fff;
+        }
+        #fonts svg {
+          height: 24px;
+          width: auto;
+          max-width: 100%;
+          overflow: visible;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 0.75;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        #fonts button > span {
+          flex: 1;
+          overflow: hidden;
+          white-space: nowrap;
+          font-size: 20px;
+          line-height: 44px;
+          height: 48px;
+          text-align: left;
+        }
+        #fonts button > small {
+          flex: none;
+          max-width: 42%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          padding-left: 10px;
+          font-size: 13px;
+        }
+        #fonts [aria-pressed='true'] small {
+          color: inherit;
+        }
+        #fonts p {
+          padding: 10px 12px;
+          margin: 0;
+          font-size: 15px;
+        }
+        #fq {
+          margin: 8px 0;
+        }
+        .ck {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          min-height: 44px;
+        }
+      </style>
+      <div id="panel">
+        <section id="work">
+          <h2 data-t>Creation</h2>
+          <label class="f" for="pname"><span data-t>Name</span><input id="pname" maxlength="40" /></label>
+          <div class="row" style="margin-top: 12px">
+            <button id="save" title="Save to a file (Ctrl+S)" data-ta="title" data-t>Save</button
+            ><button id="open" data-t>Open</button>
+          </div>
+          <input type="file" id="fwork" accept=".json,application/json" hidden />
+        </section>
+        <section id="add">
+          <h2 data-t>Add</h2>
+          <div class="row">
+            <button data-a="text" data-t>Text</button><button data-a="draw" aria-pressed="false" data-t>Draw</button
+            ><button data-a="shape" data-t>Shape</button><button data-a="image" data-t>Picture</button
+            ><button data-a="svg" data-t>SVG file</button>
+          </div>
+          <input type="file" id="fimg" accept="image/*" hidden /><input
+            type="file"
+            id="fsvg"
+            accept=".svg,image/svg+xml"
+            hidden
+          /><input type="file" id="ffont" accept=".ttf,.otf,.woff" hidden />
+          <ul id="list"></ul>
+        </section>
+        <section id="props" hidden></section>
+        <section id="sheet"></section>
+        <section id="pen"></section>
+
+        <style>
+          #files ol {
+            list-style: none;
+            margin: 0 0 14px;
+            padding: 0;
+          }
+          #files li {
+            border-top: 1px solid var(--line);
+            padding: 12px 0;
+          }
+          #files li b {
+            display: block;
+          }
+          #files li em {
+            font-style: normal;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: var(--tint);
+            float: right;
+            margin-left: 8px;
+          }
+          #files li em.on {
+            background: var(--orange);
+            color: #1d0b00;
+          }
+          #files li small {
+            display: block;
+          }
+          #files .go {
+            width: 100%;
+            min-height: 52px;
+            font-size: 18px;
+          }
+          .warn {
+            border: 2px solid var(--orange);
+            border-radius: 9px;
+            padding: 12px 14px;
+            margin: 14px 0;
+          }
+          .warn p:last-child {
+            margin: 0;
+          }
+          #code {
+            max-height: 260px;
+            overflow: auto;
+            background: var(--tint);
+            border-radius: 8px;
+            padding: 12px;
+            font:
+              13px/1.45 ui-monospace,
+              Menlo,
+              monospace;
+            margin: 10px 0;
+          }
+          summary {
+            cursor: pointer;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+          }
+          #foot {
+            font-size: 14px;
+            color: var(--soft);
+          }
+        </style>
+        <section id="files">
+          <h2 data-t>G-code files</h2>
+          <ol id="steps"></ol>
+          <button class="go" id="zip" data-t>Download the files (.zip)</button>
+          <div class="warn">
+            <p data-t>
+              <b>Each time you start a file</b>, keep the same side of the plate and leave levelling unticked. Otherwise
+              the printer may probe the bed with the pen in place.
+            </p>
+            <p data-t>
+              <b>If you cancel</b>, the bed goes down and the motors let go: take the holder off and start again from
+              file 1.
+            </p>
+          </div>
+          <details id="det">
+            <summary data-t>Show the G-code</summary>
+            <select id="which" aria-label="File to show" data-ta="aria-label"></select>
+            <pre id="code" tabindex="0"></pre>
+            <button id="copy" data-t>Copy this file</button>
+          </details>
+        </section>
+        <section id="foot">
+          <p data-t>
+            For your first try, run files 1 and 2 without the holder, with a hand near the stop button. Hobby project,
+            not affiliated with Elegoo: you use it at your own risk.
+          </p>
+          <p data-t>
+            The holder to print is on the <a href="../">pen holder page</a>, the source code on
+            <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (GPL-3.0 licence). Limits and commands come
+            from the <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>.
+          </p>
+          <p data-t>
+            Mac and Google Fonts are drawn by the browser, then traced here. Single-line fonts: EMS (S. Michaels, W.
+            Oskay) and Relief SingleLine (isdaT) under the OFL licence, Hershey (A. V. Hershey, adapted to SVG by W.
+            Oskay).
+          </p>
+          <p data-t>
+            Photos: the sketch is drawn by <a href="https://github.com/xavysp/TEED">TEED</a> (X. Soria, MIT licence) and
+            the subject is cut out by <a href="https://github.com/xuebinqin/U-2-Net">U²-Net</a> (X. Qin, Apache 2.0
+            licence). Both models run in your browser.
+          </p>
+        </section>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+    <script src="../fr.js"></script>
+    <script src="../i18n.js"></script>
+    <script>
+      I18N.page();
+    </script>
+    <script src="core.js"></script>
+    <script src="ml.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

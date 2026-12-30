@@ -1,0 +1,13 @@
+{
+  "name": "centaurink",
+  "private": true,
+  "description": "Turn the Elegoo Centauri Carbon 2 into a pen plotter",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "npx http-server docs -p 8080 -c-1",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "clipper-lib": "6.4.2"
+  }
+}
