@@ -1448,9 +1448,11 @@
           }
       used[best[0]] = 1;
       let p = ps[best[0]];
-      const z = p[p.length - 1];
+      const z = p[p.length - 1],
+        loop = p.length > 3 && hyp(p[0][0] - z[0], p[0][1] - z[1]) < 0.01;
       if (best[1]) p = p.slice().reverse();
-      if (p.length > 3 && hyp(p[0][0] - z[0], p[0][1] - z[1]) < 0.01) {
+      // Only a real loop may start anywhere: on an open stroke this would add a line from its end to its start
+      if (loop) {
         let m = 0,
           md = 1e9;
         p.forEach((q, i) => {
@@ -1586,6 +1588,8 @@
   const go = (b, v) => `G1 X${f3(b[0])} Y${f3(b[1])} F${Math.round(v * 60)}`;
   // Height for the moves outside the drawing: never below the pen lift
   const high = (c) => `G1 Z${f3(Math.max(20, c.z + c.lift))} F1200`;
+  // The firmware starts the enclosure fan with every file and leaves it running at the end. Model, side and enclosure fans off
+  const quiet = ['M106 S0', 'M106 P2 S0', 'M106 P3 S0', 'SET_CAVITY_FAN SPEED=0'];
   const G = {
     prepare: () => [
       'G90',
@@ -1596,29 +1600,9 @@
       'G1 Z120 F1200 ; lower the bed',
       'M204 S2000',
       'G1 X128 Y100 F9000 ; bring the head within reach',
-      'M106 S255 ; cool the nozzle',
-      'M109 S50 ; wait until it is close to 50 C',
-      'M104 S0',
-      'M106 S0',
       'M400',
+      ...quiet,
     ],
-    dry: (s, c) => {
-      const k = [
-        [0, s.h],
-        [0, 0],
-        [s.w, 0],
-        [s.w, s.h],
-        [0, s.h],
-      ].map((q) => lim(toBed(s, c, q)));
-      return [
-        ...safe(c),
-        'G1 Z60 F1200',
-        ...k.map((q) => go(q, 80)),
-        'G1 Z120 F1200 ; room to fit the paper and the holder',
-        'G1 X128 Y100 F4800',
-        'M400',
-      ];
-    },
     height: (s, c) => [
       ...safe(c),
       'G1 Z60 F1200',
@@ -1626,6 +1610,7 @@
       'G1 Z20 F1200',
       `G1 Z${f3(c.z + 2)} F300 ; slide the pen down to the paper, then tighten the screw`,
       'M400',
+      ...quiet,
     ],
     frame: (s, c, b) => [
       ...safe(c),
@@ -1656,7 +1641,7 @@
         }
         L.push(up);
       });
-      L.push('G1 Z60 F1200 ; done, lower the bed', 'G1 X128 Y245 F9000', 'M400');
+      L.push('G1 Z60 F1200 ; done, lower the bed', 'G1 X128 Y245 F9000', 'M400', ...quiet);
       return L;
     },
   };
@@ -1671,8 +1656,9 @@
       const l = raw.split(';')[0].trim();
       if (!l) continue;
       n++;
+      if (l === 'SET_CAVITY_FAN SPEED=0') continue;
       const w = l.split(/\s+/);
-      if (!ok.test(w[0]) && !(prep && /^(G28|M109)$/.test(w[0]))) throw Error('unexpected command: ' + l);
+      if (!ok.test(w[0]) && !(prep && w[0] === 'G28')) throw Error('unexpected command: ' + l);
       const v = {};
       for (const a of w.slice(1)) {
         v[a[0]] = +a.slice(1);
@@ -1680,7 +1666,6 @@
       }
       if ('E' in v) throw Error('unexpected extrusion: ' + l);
       if ((w[0] === 'M104' || w[0] === 'M140') && v.S !== 0) throw Error('unexpected heating: ' + l);
-      if (w[0] === 'M109' && v.S > 50) throw Error('unexpected heating: ' + l);
       if (w[0] === 'G1') {
         if ('X' in v && (v.X < 0 || v.X > 256)) throw Error('X out of range: ' + l);
         if ('Y' in v && (v.Y < 0 || v.Y > 256)) throw Error('Y out of range: ' + l);

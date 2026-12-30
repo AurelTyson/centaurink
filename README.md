@@ -37,13 +37,11 @@ Lay out your sheet in the [generator](https://aureltyson.github.io/centaurink/ap
 
 | File | Holder | What happens |
 |---|---|---|
-| 1. Prepare | off | Homing, nozzle cooling, bed lowered |
-| 2. Dry run | off | The head follows the edge of the sheet from 60 mm above |
-| 3. Set the pen | on | The nozzle stops 7 mm above the paper. Slide the pen down until it touches, then tighten the thumbscrew |
-| 4. Frame | on | One lap around the drawing without touching the sheet |
-| 5. Draw | on | One file per pen colour. Set the pen again with file 3 after each change |
+| 1. Prepare | off | Homing, then the bed goes down. Once per session |
+| 2. Set the pen | on | The nozzle stops 7 mm above the paper. Slide the pen down until it touches, then tighten the thumbscrew |
+| 3. Draw | on | One lap around the frame without touching the sheet, then the drawing. One file per pen colour: set the pen again with file 2 after each change |
 
-If you cancel a file, take the holder off and start again from file 1.
+Always start again from file 1, with the holder off, after switching the printer on, printing a part or cancelling a file. Without it, the head sets off from a wrong position. For another drawing with the same pen, change the sheet and start its file 3 directly.
 
 The generator handles text (Google Fonts, fonts of your computer, single-line fonts made for pens), shapes, freehand drawing, SVG files and pictures. Photos can have their subject cut out and redrawn as a line sketch, by two small neural networks that run on your graphics chip.
 
@@ -51,8 +49,9 @@ The generator handles text (Google Fonts, fonts of your computer, single-line fo
 
 - **The pen sits in front of the nozzle**, by `44.64 + d × √2 / 2` mm for a pen of diameter `d`. That is 51 mm for a 9 mm pen, so the pen reaches 256 × 205 mm: A5 fits, A4 does not.
 - **The pen floats.** It is set with the nozzle at 7 mm and draws at 5 mm, so the carriage rides up 2 mm on its rail and its weight presses the tip down. This absorbs small height errors. Between strokes the bed drops 15 mm, so that a pen set too low leaves no mark on the way to the next stroke. The generator has a slider for it, from 3 to 30 mm: less is faster.
-- **Every file is read back before download.** The generator refuses anything outside the bed, any extrusion, any heating above 50 °C and any unknown command.
-- **Homing heats the nozzle.** The firmware warms it to 140 °C, so the first file waits for it to cool before you place the paper.
+- **Every file is read back before download.** The generator refuses anything outside the bed, any extrusion, any heating command and any unknown command.
+- **Homing heats the nozzle.** The firmware warms it to 140 °C and gives no way around it. The heater is then switched off, but the nozzle stays hot for a while: mind your fingers. It never touches the paper.
+- **No pause inside a file.** On this firmware, a pause command in a file freezes the printer, hence the separate files.
 
 These behaviours come from the [firmware published by Elegoo](https://github.com/elegooofficial/CentauriCarbon2). A later version may behave differently, so keep a hand near the stop button on your first run.
 

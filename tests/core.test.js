@@ -65,8 +65,53 @@ test('writes accented text with every bundled font', () => {
 });
 
 test('refuses unsafe G-code', () => {
-  for (const bad of ['G90\nG1 Z1', 'G90\nG1 X300 Y10', 'G1 Z9\nG1 X10 Y10 E2', 'M104 S200', 'G28', 'G1 X10 Y10'])
+  for (const bad of [
+    'G90\nG1 Z1',
+    'G90\nG1 X300 Y10',
+    'G1 Z9\nG1 X10 Y10 E2',
+    'M104 S200',
+    'M109 S50',
+    'G28',
+    'G1 X10 Y10',
+    'PAUSE',
+    'SET_CAVITY_FAN SPEED=255',
+  ])
     assert.throws(() => C.verify(bad), undefined, bad);
+});
+
+test('draws open strokes without joining their ends', () => {
+  // Strokes with their end nearer than their start: they are drawn backwards, and must stay open
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647,
+    total = (ps) => ps.reduce((t, p) => t + C.len(p), 0);
+  for (let sheet = 0; sheet < 50; sheet++) {
+    const lines = Array.from({ length: 40 }, () => {
+      let x = 20 + rnd() * 160,
+        y = 20 + rnd() * 100,
+        a = rnd() * 7;
+      const p = [[x, y]];
+      for (let i = 0; i < 20; i++) {
+        a += rnd() - 0.5;
+        x = Math.min(200, Math.max(10, x + 2 * Math.cos(a)));
+        y = Math.min(138, Math.max(10, y + 2 * Math.sin(a)));
+        p.push([x, y]);
+      }
+      return p;
+    });
+    const wanted = total(lines),
+      drawn = total(C.plan(lines, A5, pen).strokes);
+    assert.ok(Math.abs(drawn - wanted) < wanted * 0.004, `${drawn} mm drawn instead of ${wanted}`);
+  }
+});
+
+test('switches the fans off at the end of every file', () => {
+  const line = [
+      [20, 20],
+      [60, 20],
+    ],
+    off = ['M106 S0', 'M106 P2 S0', 'M106 P3 S0', 'SET_CAVITY_FAN SPEED=0'];
+  for (const file of [C.G.prepare(), C.G.height(A5, pen), C.G.draw(A5, pen, [line])])
+    assert.deepEqual(file.slice(-4), off);
 });
 
 for (const [name, sheet] of Object.entries(SHEETS))
@@ -84,7 +129,6 @@ for (const [name, sheet] of Object.entries(SHEETS))
       { strokes, cut } = C.plan(big, sheet, pen);
     assert.equal(cut, 2);
     C.verify(program(C.G.prepare()), true);
-    C.verify(program(C.G.dry(sheet, pen)));
     C.verify(program(C.G.height(sheet, pen)));
     C.verify(program(C.G.frame(sheet, pen, C.bounds(strokes))));
     C.verify(program(C.G.draw(sheet, pen, strokes)));

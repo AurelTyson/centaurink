@@ -971,12 +971,14 @@
 
   // ---------- tool path ----------
   let planT = 0,
+    stale = true,
     waiting = loc('Preparing the drawing…');
   ML.onprogress = (p) => {
     waiting = p < 1 ? loc('Loading the drawing model, {0}%', Math.round(p * 100)) : loc('Preparing the drawing…');
     if (P?.wait) $('stat').textContent = waiting;
   };
   function change() {
+    stale = true;
     draw();
     clearTimeout(planT);
     planT = setTimeout(compute, 140);
@@ -1016,6 +1018,7 @@
     t.seq = seq;
     t.total = at;
     P = t;
+    stale = t.wait;
     const m = mins(t.time);
     $('stat').textContent = t.wait
       ? waiting
@@ -1151,14 +1154,7 @@
         cx.stroke();
       }
     } else {
-      cx.lineWidth = lw;
-      for (const pass of [0, 1]) {
-        cx.save();
-        if (pass) {
-          cx.beginPath();
-          cx.rect(sx(a[0]), sy(a[1]), Math.max(0, a[2] - a[0]) * k, Math.max(0, a[3] - a[1]) * k);
-          cx.clip();
-        } else cx.globalAlpha = 0.22;
+      const sheet = () => {
         for (const o of S.objs) {
           cx.strokeStyle = INK[o.pen][0];
           for (const p of world(o)) {
@@ -1166,6 +1162,24 @@
             cx.stroke();
           }
         }
+      };
+      cx.lineWidth = lw;
+      // Faint: everything on the sheet. Strong: the strokes exactly as they are in the files, once they are computed
+      cx.globalAlpha = 0.22;
+      sheet();
+      cx.globalAlpha = 1;
+      if (P && !stale && !drag)
+        for (const q of P.seq) {
+          cx.strokeStyle = INK[q.i][0];
+          line(q.s);
+          cx.stroke();
+        }
+      else {
+        cx.save();
+        cx.beginPath();
+        cx.rect(sx(a[0]), sy(a[1]), Math.max(0, a[2] - a[0]) * k, Math.max(0, a[3] - a[1]) * k);
+        cx.clip();
+        sheet();
         cx.restore();
       }
     }
@@ -1754,7 +1768,7 @@
       lost = s.y + s.h - C.reach(S.pen);
     $('where').textContent =
       loc(
-        'Place the sheet {0} mm from the left edge of the bed and {1} mm from its front edge. File 3 checks the position.',
+        'Place the sheet {0} mm from the left edge of the bed and {1} mm from its front edge. File 2 checks the position.',
         num2(s.x),
         num2(s.y),
       ) + (lost > s.m ? ' ' + loc('The top {0} mm of the sheet stay out of reach.', num2(lost)) : '');
@@ -1762,7 +1776,7 @@
   function penUI() {
     const p = S.pen;
     $('pen').innerHTML =
-      `<h2>${loc('Pen')}</h2><div class="g2">${rng('p.d', loc('Barrel diameter'), p.d, 7, 10.5, 0.1, ' mm')}${rng('p.tip', loc('Line width'), p.tip, 0.1, 2, 0.1, ' mm')}${rng('p.lift', loc('Pen lift between strokes'), p.lift, 3, 30, 1, ' mm')}</div><details><summary>${loc('Machine settings')}</summary><div class="g2">${num('p.vd', loc('Drawing speed'), p.vd, 5, 200, 5, 'mm/s')}${num('p.vt', loc('Travel speed'), p.vt, 20, 300, 10, 'mm/s')}${num('p.acc', loc('Acceleration'), p.acc, 200, 5000, 100, 'mm/s²')}${num('p.z', loc('Nozzle above the bed'), p.z, 4, 15, 0.5, 'mm')}<span></span>${num('p.ox', loc('X offset'), p.ox, -10, 10, 0.1, 'mm')}${num('p.oy', loc('Y offset'), p.oy, -10, 10, 0.1, 'mm')}</div><p style="margin:10px 0 0"><small>${loc('The offsets move the whole drawing, for when file 3 does not land 10 mm from the corner.')}</small></p></details>`;
+      `<h2>${loc('Pen')}</h2><div class="g2">${rng('p.d', loc('Barrel diameter'), p.d, 7, 10.5, 0.1, ' mm')}${rng('p.tip', loc('Line width'), p.tip, 0.1, 2, 0.1, ' mm')}${rng('p.lift', loc('Pen lift between strokes'), p.lift, 3, 30, 1, ' mm')}</div><details><summary>${loc('Machine settings')}</summary><div class="g2">${num('p.vd', loc('Drawing speed'), p.vd, 5, 200, 5, 'mm/s')}${num('p.vt', loc('Travel speed'), p.vt, 20, 300, 10, 'mm/s')}${num('p.acc', loc('Acceleration'), p.acc, 200, 5000, 100, 'mm/s²')}${num('p.z', loc('Nozzle above the bed'), p.z, 4, 15, 0.5, 'mm')}<span></span>${num('p.ox', loc('X offset'), p.ox, -10, 10, 0.1, 'mm')}${num('p.oy', loc('Y offset'), p.oy, -10, 10, 0.1, 'mm')}</div><p style="margin:10px 0 0"><small>${loc('The offsets move the whole drawing, for when file 2 does not land 10 mm from the corner.')}</small></p></details>`;
   }
   function ui() {
     list();
@@ -2092,26 +2106,17 @@
       .slice(0, 30) || loc('drawing');
   function plans() {
     const many = P.pens.length > 1,
-      b = P.pens.length ? C.bounds(P.pens.flatMap((p) => p.strokes)) : null,
       L = [
         {
           k: loc('prepare'),
           t: loc('Prepare'),
           on: 0,
-          d: loc('Homing, nozzle cooling, bed lowered.'),
+          d: loc(
+            'Homing, then the bed goes down. The printer always heats the nozzle to 140 °C to home: mind your fingers afterwards. Once per session is enough.',
+          ),
           f: () => C.G.prepare(),
           prep: true,
-          time: 180,
-        },
-        {
-          k: loc('dry-run'),
-          t: loc('Dry run'),
-          on: 0,
-          d: loc(
-            'The head follows the edge of the sheet, 60 mm above it, then the bed goes down. If the printer homes again when this file starts, do not fit the holder.',
-          ),
-          f: () => C.G.dry(S.sheet, S.pen),
-          time: 15,
+          time: 90,
         },
         {
           k: loc('set-pen'),
@@ -2123,14 +2128,6 @@
           f: () => C.G.height(S.sheet, S.pen),
           time: 10,
         },
-        {
-          k: loc('frame'),
-          t: loc('Frame'),
-          on: 1,
-          d: loc('Goes around the drawing without touching the sheet.'),
-          f: () => C.G.frame(S.sheet, S.pen, b),
-          time: 20,
-        },
       ];
     for (const p of P.pens)
       L.push({
@@ -2138,13 +2135,18 @@
         t: many ? loc('Drawing, {0} pen', INK[p.i][1].toLowerCase()) : loc('Drawing'),
         on: 1,
         d:
-          locn(p.strokes.length, '{0} stroke, about {1}.', '{0} strokes, about {1}.', mins(p.time)) +
-          (many && p !== P.pens[0] ? ' ' + loc('Before you start it, change the pen and run file 3 again.') : ''),
-        f: () => C.G.draw(S.sheet, S.pen, p.strokes),
-        time: p.time,
+          (many && p !== P.pens[0] ? loc('Before you start it, change the pen and run file 2 again.') + ' ' : '') +
+          locn(
+            p.strokes.length,
+            'One lap around the frame without touching the sheet, then {0} stroke, about {1}.',
+            'One lap around the frame without touching the sheet, then {0} strokes, about {1}.',
+            mins(p.time),
+          ),
+        f: () => [...C.G.frame(S.sheet, S.pen, C.bounds(p.strokes)), ...C.G.draw(S.sheet, S.pen, p.strokes)],
+        time: p.time + 20,
         art: p,
       });
-    return b ? L.map((x, i) => ({ ...x, n: i + 1, file: `${i + 1}-${x.k}_${slug(S.name)}.gcode` })) : [];
+    return P.pens.length ? L.map((x, i) => ({ ...x, n: i + 1, file: `${i + 1}-${x.k}_${slug(S.name)}.gcode` })) : [];
   }
   function steps() {
     if (!P) return;
@@ -2246,7 +2248,9 @@
         '   ' + x.d,
       ]),
       '',
-      loc('After drawing, take the holder off before any homing or print.'),
+      loc('For another drawing with the same pen: change the sheet and start its file 3 directly.'),
+      loc('Always start again from file 1 after switching the printer on, printing a part or cancelling a file.'),
+      loc('Take the holder off before any homing or print.'),
       loc('If you cancel a file, take the holder off and start again from file 1.'),
       '',
     ].join('\n');

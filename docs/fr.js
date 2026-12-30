@@ -60,23 +60,23 @@ globalThis.FR = {
   'Bring to front': 'Premier plan',
   Sheet: 'Feuille',
   'Machine settings': 'Réglages de la machine',
-  'The offsets move the whole drawing, for when file 3 does not land 10 mm from the corner.':
-    'Les corrections décalent tout le dessin si le fichier 3 ne tombe pas à 10 mm du coin.',
-  'Place the sheet {0} mm from the left edge of the bed and {1} mm from its front edge. File 3 checks the position.':
-    'Pose la feuille à {0} mm du bord gauche du plateau et {1} mm du bord avant. Le fichier 3 vérifie la position.',
+  'The offsets move the whole drawing, for when file 2 does not land 10 mm from the corner.':
+    'Les corrections décalent tout le dessin si le fichier 2 ne tombe pas à 10 mm du coin.',
+  'Place the sheet {0} mm from the left edge of the bed and {1} mm from its front edge. File 2 checks the position.':
+    'Pose la feuille à {0} mm du bord gauche du plateau et {1} mm du bord avant. Le fichier 2 vérifie la position.',
   'The top {0} mm of the sheet stay out of reach.': 'Le haut de la feuille reste hors de portée sur {0} mm.',
   drawing: 'dessin',
   prepare: 'preparation',
-  'dry-run': 'essai-a-vide',
   'set-pen': 'reglage',
-  frame: 'cadre',
   draw: 'dessin',
   'Drawing, {0} pen': 'Dessin, stylo {0}',
   Drawing: 'Dessin',
-  '{0} stroke, about {1}.': '{0} trait, environ {1}.',
-  '{0} strokes, about {1}.': '{0} traits, environ {1}.',
-  'Before you start it, change the pen and run file 3 again.':
-    'Avant de le lancer, change de stylo et relance le fichier 3.',
+  'One lap around the frame without touching the sheet, then {0} stroke, about {1}.':
+    'Un tour du cadre sans toucher la feuille, puis {0} trait, environ {1}.',
+  'One lap around the frame without touching the sheet, then {0} strokes, about {1}.':
+    'Un tour du cadre sans toucher la feuille, puis {0} traits, environ {1}.',
+  'Before you start it, change the pen and run file 2 again.':
+    'Avant de lancer, change de stylo et relance le fichier 2.',
   'Add a text, a drawing or a picture to generate the files.':
     'Ajoute un texte, un dessin ou une image pour générer les fichiers.',
   '{0} more lines': '{0} lignes de plus',
@@ -195,23 +195,22 @@ globalThis.FR = {
   Simulate: 'Simuler le tracé',
   Pause: 'Pause',
   Prepare: 'Préparation',
-  'Homing, nozzle cooling, bed lowered.': 'Homing, refroidissement de la buse, plateau descendu.',
-  'Dry run': 'Essai à vide',
-  'The head follows the edge of the sheet, 60 mm above it, then the bed goes down. If the printer homes again when this file starts, do not fit the holder.':
-    'La tête suit le bord de la feuille, 60 mm au-dessus, puis le plateau descend. Si la machine refait un homing au lancement, n’installe pas le support.',
+  'Homing, then the bed goes down. The printer always heats the nozzle to 140 °C to home: mind your fingers afterwards. Once per session is enough.':
+    'Homing, puis le plateau descend. La machine chauffe la buse à 140 °C pour le homing, c’est imposé : attention aux doigts ensuite. À faire une seule fois par séance.',
   'Set the pen': 'Réglage du stylo',
   'Before you start it, fit the sheet and the holder, without the pen. Then slide the pen down to the paper and tighten the thumbscrew. The tip should land 10 mm from both edges of the front left corner. If not, move the sheet.':
     'Avant de lancer, pose la feuille et le support, sans le stylo. Ensuite, glisse le stylo jusqu’au papier et serre la molette. La pointe doit tomber à 10 mm des deux bords du coin avant gauche : sinon, décale la feuille.',
-  Frame: 'Cadre',
-  'Goes around the drawing without touching the sheet.': 'Fait le tour du dessin sans toucher la feuille.',
   'Holder on': 'Support posé',
   'Holder off': 'Sans support',
   'File copied.': 'Fichier copié.',
   'The browser refused the copy.': 'La copie a été refusée par le navigateur.',
   'Every time you start a file: same side of the plate, levelling unticked.':
     'À chaque lancement : même face de plateau, nivellement décoché.',
-  'After drawing, take the holder off before any homing or print.':
-    'Après le dessin, retire le support avant tout homing ou toute impression.',
+  'For another drawing with the same pen: change the sheet and start its file 3 directly.':
+    'Pour un autre dessin avec le même stylo : change la feuille et lance directement son fichier 3.',
+  'Always start again from file 1 after switching the printer on, printing a part or cancelling a file.':
+    'Repars toujours du fichier 1 après avoir allumé la machine, imprimé une pièce ou annulé un fichier.',
+  'Take the holder off before any homing or print.': 'Retire le support avant tout homing ou toute impression.',
   'If you cancel a file, take the holder off and start again from file 1.':
     'Si tu annules un fichier, retire le support et reprends au fichier 1.',
   'The drawing is still being prepared. Try again in a moment.':
@@ -245,15 +244,19 @@ globalThis.FR = {
   'SVG file': 'Fichier SVG',
   'G-code files': 'Fichiers G-code',
   'Download the files (.zip)': 'Télécharger les fichiers (.zip)',
-  '<b>Each time you start a file</b>, keep the same side of the plate and leave levelling unticked. Otherwise the printer may probe the bed with the pen in place.':
-    '<b>Au lancement de chaque fichier</b>, garde la même face de plateau et laisse le nivellement décoché. Sinon, la machine peut palper le plateau avec le stylo en place.',
-  '<b>If you cancel</b>, the bed goes down and the motors let go: take the holder off and start again from file 1.':
-    '<b>Si tu annules</b>, le plateau descend et les moteurs se relâchent : retire le support et reprends au fichier 1.',
+  '<b>Always start with file 1</b> after switching the printer on, printing a part or cancelling a file. Without it, the head sets off from a wrong position.':
+    '<b>Pars toujours du fichier 1</b> après avoir allumé la machine, imprimé une pièce ou annulé un fichier. Sans lui, la tête démarre d’une fausse position.',
+  '<b>Take the holder off before file 1</b> and before any print, or it will hit the door.':
+    '<b>Retire le support avant le fichier 1</b> et avant toute impression, sinon il tape la porte.',
+  '<b>Another drawing with the same pen?</b> Change the sheet and start its file 3 directly.':
+    '<b>Un autre dessin avec le même stylo ?</b> Change la feuille et lance directement son fichier 3.',
+  'Keep the same side of the plate and leave levelling unticked.':
+    'Garde la même face de plateau et laisse le nivellement décoché.',
   'Show the G-code': 'Voir le G-code',
   'File to show': 'Fichier à afficher',
   'Copy this file': 'Copier ce fichier',
-  'For your first try, run files 1 and 2 without the holder, with a hand near the stop button. Hobby project, not affiliated with Elegoo: you use it at your own risk.':
-    'Pour ton premier essai, lance d’abord les fichiers 1 et 2 sans le support, la main près de l’arrêt. Projet amateur, sans lien avec Elegoo : tu l’utilises sous ta responsabilité.',
+  'For your first try, run the three files without the holder or the pen, with a hand near the stop button. Hobby project, not affiliated with Elegoo: you use it at your own risk.':
+    'Pour ton premier essai, lance les trois fichiers sans support ni stylo, la main près de l’arrêt. Projet amateur, sans lien avec Elegoo : tu l’utilises sous ta responsabilité.',
   'The holder to print is on the <a href="../">pen holder page</a>, the source code on <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (GPL-3.0 licence). Limits and commands come from the <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>.':
     'Le support à imprimer est sur la <a href="../">page du porte-stylo</a>, le code source sur <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (licence GPL-3.0). Limites et commandes relevées dans le <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware publié par Elegoo</a>.',
   'Mac and Google Fonts are drawn by the browser, then traced here. Single-line fonts: EMS (S. Michaels, W. Oskay) and Relief SingleLine (isdaT) under the OFL licence, Hershey (A. V. Hershey, adapted to SVG by W. Oskay).':
@@ -297,7 +300,7 @@ globalThis.FR = {
   'Home without the pen': 'Homing sans le stylo',
   '<code>G28</code> heats the nozzle to 140 °C': '<code>G28</code> chauffe la buse à 140 °C',
   'A hot nozzle 5 mm from the paper': 'Une buse chaude à 5 mm du papier',
-  'Wait for it to cool before placing the sheet': 'Attendre le refroidissement avant de poser la feuille',
+  'Mind your fingers, the nozzle never touches the paper': 'Attention aux doigts, la buse ne touche jamais le papier',
   'Resuming after a pause sends the head to the waste bin': 'La reprise après pause renvoie la tête au bac à déchets',
   'A needless trip above the drawing, and maybe some heating':
     'Trajet inutile au-dessus du dessin, et chauffe possible',
@@ -355,12 +358,12 @@ globalThis.FR = {
   Fit: 'Installer',
   Adjust: 'Régler',
   'Take off': 'Retirer',
-  'Files 1 and 2': 'Fichiers 1 et 2',
+  'File 1': 'Fichier 1',
   'By hand': 'À la main',
+  'File 2': 'Fichier 2',
   'File 3': 'Fichier 3',
-  'Files 4 and 5': 'Fichiers 4 et 5',
-  'Homing without the holder, nozzle cooled, bed lowered, then a dry run.':
-    'Homing sans support, buse refroidie, plateau descendu, puis essai à vide.',
+  'Homing without the holder, then the bed goes down. The nozzle stays hot for a while.':
+    'Homing sans support, puis le plateau descend. La buse reste chaude un moment.',
   'Tape the sheet down, slip the clamp on from the front, slide the carriage in from the top of the rail.':
     'Feuille au ruban de masquage, étrier enfilé par l’avant, porte-stylo glissé par le haut du rail.',
   'The nozzle stops 7 mm above the paper. Slide the pen down to the sheet, then tighten the thumbscrew.':
@@ -378,8 +381,8 @@ globalThis.FR = {
   'The top lid': 'Le couvercle supérieur',
   'They come from the 3D model published by OpenCentauri. The gauge quickly tells you whether your cover matches. If it does not, measure: 61 mm wide, 37.4 mm from the nozzle to the front face, 106.6 mm from the nozzle tip to the top of the cover.':
     'Elles viennent du modèle 3D publié par OpenCentauri. Le gabarit te dit en quelques minutes si ton capot correspond. Sinon, mesure : 61 mm de large, 37,4 mm de la buse à la face avant, 106,6 mm de la pointe de la buse au dessus du capot.',
-  'According to the published code, a file without <code>G28</code> starts without homing again if a levelling is already saved. Your installed version may differ: do a first dry run, without the holder, with a hand near the stop button.':
-    'D’après le code publié, un fichier sans <code>G28</code> démarre sans refaire le homing si un nivellement est déjà enregistré. La version installée peut différer : premier essai à vide, sans support, main près du bouton d’arrêt.',
+  'A file without <code>G28</code> starts without homing again. Always run file 1 first after switching the printer on, printing a part or cancelling a file: without it, the head sets off from a wrong position. For your first try, run the three files without the holder, with a hand near the stop button.':
+    'Un fichier sans <code>G28</code> démarre sans refaire le homing. Lance toujours le fichier 1 en premier après avoir allumé la machine, imprimé une pièce ou annulé un fichier : sans lui, la tête démarre d’une fausse position. Pour ton premier essai, lance les trois fichiers sans support, la main près de l’arrêt.',
   'I estimate the grip at about 5 N per arm in PETG, for expected forces under 1 N. If it slips or is too tight, a single parameter in the script fixes it.':
     'J’estime le serrage à environ 5 N par bras en PETG, pour des efforts attendus sous 1 N. S’il glisse ou force, un seul paramètre du script le corrige.',
   'The clearance is 0.3 mm. Turn the thumbscrew by hand before you fit the holder. If it is stiff, print it again on its own at 98% in X and Y in the slicer. If it is loose, use 101%.':

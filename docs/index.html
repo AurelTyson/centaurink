@@ -444,7 +444,7 @@
             <tr>
               <td data-t><code>G28</code> heats the nozzle to 140 °C</td>
               <td data-t>A hot nozzle 5 mm from the paper</td>
-              <td data-t>Wait for it to cool before placing the sheet</td>
+              <td data-t>Mind your fingers, the nozzle never touches the paper</td>
             </tr>
             <tr>
               <td data-t>Resuming after a pause sends the head to the waste bin</td>
@@ -749,8 +749,8 @@
         <ol>
           <li>
             <h3 data-t>Get ready</h3>
-            <small data-t>Files 1 and 2</small>
-            <p data-t>Homing without the holder, nozzle cooled, bed lowered, then a dry run.</p>
+            <small data-t>File 1</small>
+            <p data-t>Homing without the holder, then the bed goes down. The nozzle stays hot for a while.</p>
           </li>
           <li>
             <h3 data-t>Fit</h3>
@@ -761,14 +761,14 @@
           </li>
           <li>
             <h3 data-t>Adjust</h3>
-            <small data-t>File 3</small>
+            <small data-t>File 2</small>
             <p data-t>
               The nozzle stops 7 mm above the paper. Slide the pen down to the sheet, then tighten the thumbscrew.
             </p>
           </li>
           <li>
             <h3 data-t>Draw</h3>
-            <small data-t>Files 4 and 5</small>
+            <small data-t>File 3</small>
             <p data-t>
               One lap around the frame without touching, then the nozzle goes to 5 mm: the carriage rides up 2 mm and
               its weight presses the tip down. Between strokes, the bed drops 15 mm.
@@ -831,9 +831,9 @@
           </dd>
           <dt data-t>Running the files one after another</dt>
           <dd data-t>
-            According to the published code, a file without <code>G28</code> starts without homing again if a levelling
-            is already saved. Your installed version may differ: do a first dry run, without the holder, with a hand
-            near the stop button.
+            A file without <code>G28</code> starts without homing again. Always run file 1 first after switching the
+            printer on, printing a part or cancelling a file: without it, the head sets off from a wrong position. For
+            your first try, run the three files without the holder, with a hand near the stop button.
           </dd>
           <dt data-t>Grip of the clamp</dt>
           <dd data-t>
