@@ -207,6 +207,15 @@
         font-size: 17px;
         color: #e6eaff;
       }
+      #top .risk {
+        grid-column: 1 / -1;
+        justify-self: start;
+        border: 2px solid var(--orange);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 16px;
+        color: #fff;
+      }
       #v {
         position: relative;
         height: min(66vh, 600px);
@@ -331,6 +340,7 @@
             Three parts printed in PETG, no screw or nut to buy, and an online G-code generator. The holder goes on by
             hand after homing and comes off before any print.
           </p>
+          <p class="risk" data-t><b>Use at your own risk.</b> Hobby project, not affiliated with Elegoo.</p>
         </div>
       </div>
       <div
@@ -862,8 +872,7 @@
         <p data-t>
           Printer head: simplified mesh taken from
           <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (GPL-3.0 licence). Printer behaviour:
-          <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>. Hobby project,
-          not affiliated with Elegoo: you use it at your own risk.
+          <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>.
           <a href="https://github.com/AurelTyson/centaurink">Code and models</a> under the GPL-3.0 licence.
         </p>
       </div>

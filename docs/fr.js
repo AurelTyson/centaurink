@@ -270,6 +270,8 @@ globalThis.FR = {
   'Make a drawing': 'Créer un dessin',
   'The Centauri <span class="nw">Carbon 2</span> can draw with a pen':
     'La Centauri <span class="nw">Carbon 2</span> peut dessiner au stylo',
+  '<b>Use at your own risk.</b> Hobby project, not affiliated with Elegoo.':
+    '<b>À utiliser à tes propres risques.</b> Projet amateur, sans lien avec Elegoo.',
   'Three parts printed in PETG, no screw or nut to buy, and an online G-code generator. The holder goes on by hand after homing and comes off before any print.':
     'Trois pièces imprimées en PETG, sans vis ni écrou à acheter, et un générateur de G-code en ligne. Le support se pose à la main après le homing et se retire avant toute impression.',
   '3D preview: the pen holder fitted on the Centauri Carbon 2 toolhead, above an A5 sheet':
@@ -391,8 +393,8 @@ globalThis.FR = {
     'Il se détend s’il reste serré longtemps. Desserre la molette et retire l’étrier entre deux séances.',
   'A 140 mm pen stands about 25 mm above the clamp. If the lid gets in its way, take the lid off while you draw.':
     'Un stylo de 140 mm dépasse d’environ 25 mm au-dessus de l’étrier. Si le couvercle le gêne, retire-le le temps du dessin.',
-  'Printer head: simplified mesh taken from <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (GPL-3.0 licence). Printer behaviour: <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>. Hobby project, not affiliated with Elegoo: you use it at your own risk. <a href="https://github.com/AurelTyson/centaurink">Code and models</a> under the GPL-3.0 licence.':
-    'Tête de l’imprimante : maillage allégé tiré de <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (licence GPL-3.0). Comportements de la machine : <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware publié par Elegoo</a>. Projet amateur, sans lien avec Elegoo : tu l’utilises sous ta responsabilité. <a href="https://github.com/AurelTyson/centaurink">Code et modèles</a> sous licence GPL-3.0.',
+  'Printer head: simplified mesh taken from <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (GPL-3.0 licence). Printer behaviour: <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>. <a href="https://github.com/AurelTyson/centaurink">Code and models</a> under the GPL-3.0 licence.':
+    'Tête de l’imprimante : maillage allégé tiré de <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (licence GPL-3.0). Comportements de la machine : <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware publié par Elegoo</a>. <a href="https://github.com/AurelTyson/centaurink">Code et modèles</a> sous licence GPL-3.0.',
   'The model is still loading. Try again in a moment.': 'Le modèle charge encore, réessaie dans un instant.',
   '{0} is ready.': '{0} est prêt.',
   'This browser cannot show the 3D view. You can still read the rest below.':
