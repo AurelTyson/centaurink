@@ -1584,6 +1584,8 @@
     ];
   }
   const go = (b, v) => `G1 X${f3(b[0])} Y${f3(b[1])} F${Math.round(v * 60)}`;
+  // Height for the moves outside the drawing: never below the pen lift
+  const high = (c) => `G1 Z${f3(Math.max(20, c.z + c.lift))} F1200`;
   const G = {
     prepare: () => [
       'G90',
@@ -1627,7 +1629,7 @@
     ],
     frame: (s, c, b) => [
       ...safe(c),
-      'G1 Z20 F1200',
+      high(c),
       go(toBed(s, c, [b[0], b[3]]), 80),
       `G1 Z${f3(c.z + c.lift)} F1200`,
       ...[
@@ -1638,13 +1640,13 @@
       ].map((q) => go(toBed(s, c, q), 40)),
       'M400',
       'G4 P1500',
-      'G1 Z20 F1200',
+      high(c),
       'M400',
     ],
     draw: (s, c, ps) => {
       const up = `G1 Z${f3(c.z + c.lift)} F1200`,
         dn = `G1 Z${f3(c.z)} F1200`,
-        L = [...safe(c), 'G1 Z20 F1200', go(toBed(s, c, ps[0][0]), c.vt), up];
+        L = [...safe(c), high(c), go(toBed(s, c, ps[0][0]), c.vt), up];
       ps.forEach((p, i) => {
         if (i) L.push(go(toBed(s, c, p[0]), c.vt));
         L.push(dn);

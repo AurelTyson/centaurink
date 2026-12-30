@@ -50,7 +50,7 @@ The generator handles text (Google Fonts, fonts of your computer, single-line fo
 ## How it works
 
 - **The pen sits in front of the nozzle**, by `44.64 + d × √2 / 2` mm for a pen of diameter `d`. That is 51 mm for a 9 mm pen, so the pen reaches 256 × 205 mm: A5 fits, A4 does not.
-- **The pen floats.** It is set with the nozzle at 7 mm and draws at 5 mm, so the carriage rides up 2 mm on its rail and its weight presses the tip down. This absorbs small height errors. Between strokes the bed drops 4 mm.
+- **The pen floats.** It is set with the nozzle at 7 mm and draws at 5 mm, so the carriage rides up 2 mm on its rail and its weight presses the tip down. This absorbs small height errors. Between strokes the bed drops 15 mm, so that a pen set too low leaves no mark on the way to the next stroke. The generator has a slider for it, from 3 to 30 mm: less is faster.
 - **Every file is read back before download.** The generator refuses anything outside the bed, any extrusion, any heating above 50 °C and any unknown command.
 - **Homing heats the nozzle.** The firmware warms it to 140 °C, so the first file waits for it to cool before you place the paper.
 

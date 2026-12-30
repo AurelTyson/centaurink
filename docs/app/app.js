@@ -29,10 +29,13 @@
     X: [loc('Other'), 0, 0],
   };
   const KEY = 'cc2-plotter-1';
+  // The default pen lift went from 4 to 15 mm. Sheets saved before that follow, unless their lift was changed by hand
+  const REV = 2,
+    upgrade = (pen, rev) => (rev >= REV || pen.lift !== 4 ? pen : { ...pen, lift: 15 });
   const sample = () => ({
     name: loc('happy holidays'),
     sheet: { f: 'A5', land: true, w: 210, h: 148, x: 23, y: 28, m: 5 },
-    pen: { d: 9, tip: 0.5, z: 5, lift: 4, vd: 50, vt: 150, acc: 1500, ox: 0, oy: 0 },
+    pen: { d: 9, tip: 0.5, z: 5, lift: 15, vd: 50, vt: 150, acc: 1500, ox: 0, oy: 0 },
     objs: [
       {
         id: 't',
@@ -146,7 +149,7 @@
     for (const h of [...hist, ...fut]) for (const k in A) if (h.includes('"' + k + '"')) used.add(k);
     for (const k in A) if (!used.has(k) && A[k].t !== 'font') delete A[k];
     try {
-      localStorage.setItem(KEY, JSON.stringify({ S, A }));
+      localStorage.setItem(KEY, JSON.stringify({ rev: REV, S, A }));
     } catch (e) {}
   };
   let comT = 0;
@@ -1759,7 +1762,7 @@
   function penUI() {
     const p = S.pen;
     $('pen').innerHTML =
-      `<h2>${loc('Pen')}</h2><div class="g2">${rng('p.d', loc('Barrel diameter'), p.d, 7, 10.5, 0.1, ' mm')}${rng('p.tip', loc('Line width'), p.tip, 0.1, 2, 0.1, ' mm')}</div><details><summary>${loc('Machine settings')}</summary><div class="g2">${num('p.vd', loc('Drawing speed'), p.vd, 5, 200, 5, 'mm/s')}${num('p.vt', loc('Travel speed'), p.vt, 20, 300, 10, 'mm/s')}${num('p.acc', loc('Acceleration'), p.acc, 200, 5000, 100, 'mm/s²')}${num('p.lift', loc('Pen lift'), p.lift, 3, 15, 0.5, 'mm')}${num('p.z', loc('Nozzle above the bed'), p.z, 4, 15, 0.5, 'mm')}<span></span>${num('p.ox', loc('X offset'), p.ox, -10, 10, 0.1, 'mm')}${num('p.oy', loc('Y offset'), p.oy, -10, 10, 0.1, 'mm')}</div><p style="margin:10px 0 0"><small>${loc('The offsets move the whole drawing, for when file 3 does not land 10 mm from the corner.')}</small></p></details>`;
+      `<h2>${loc('Pen')}</h2><div class="g2">${rng('p.d', loc('Barrel diameter'), p.d, 7, 10.5, 0.1, ' mm')}${rng('p.tip', loc('Line width'), p.tip, 0.1, 2, 0.1, ' mm')}${rng('p.lift', loc('Pen lift between strokes'), p.lift, 3, 30, 1, ' mm')}</div><details><summary>${loc('Machine settings')}</summary><div class="g2">${num('p.vd', loc('Drawing speed'), p.vd, 5, 200, 5, 'mm/s')}${num('p.vt', loc('Travel speed'), p.vt, 20, 300, 10, 'mm/s')}${num('p.acc', loc('Acceleration'), p.acc, 200, 5000, 100, 'mm/s²')}${num('p.z', loc('Nozzle above the bed'), p.z, 4, 15, 0.5, 'mm')}<span></span>${num('p.ox', loc('X offset'), p.ox, -10, 10, 0.1, 'mm')}${num('p.oy', loc('Y offset'), p.oy, -10, 10, 0.1, 'mm')}</div><p style="margin:10px 0 0"><small>${loc('The offsets move the whole drawing, for when file 3 does not land 10 mm from the corner.')}</small></p></details>`;
   }
   function ui() {
     list();
@@ -2269,7 +2272,7 @@
       d: [7, 10.5],
       tip: [0.1, 2],
       z: [4, 15],
-      lift: [3, 15],
+      lift: [3, 30],
       vd: [5, 200],
       vt: [20, 300],
       acc: [200, 5000],
@@ -2448,7 +2451,7 @@
       S: {
         name: word(d.S.name, 40),
         sheet: { ...inRange(s, RANGE.sheet, b.sheet), f: Object.hasOwn(FMT, s.f) ? s.f : 'X', land: s.land !== false },
-        pen: inRange(d.S.pen, RANGE.pen, b.pen),
+        pen: upgrade(inRange(d.S.pen, RANGE.pen, b.pen), d.rev),
         objs,
       },
     };
@@ -2500,7 +2503,10 @@
     const used = {};
     for (const o of S.objs) for (const k of [o.asset, o.font]) if (k && Object.hasOwn(A, k)) used[k] = A[k];
     const filename = 'centaurink_' + slug(S.name) + '.json';
-    download(filename, new Blob([JSON.stringify({ app: WORK, v: 1, S, A: used })], { type: 'application/json' }));
+    download(
+      filename,
+      new Blob([JSON.stringify({ app: WORK, v: 1, rev: REV, S, A: used })], { type: 'application/json' }),
+    );
     note(loc('Creation saved: {0}', filename));
   }
   $('save').onclick = saveWork;
@@ -2520,7 +2526,7 @@
     } catch (e) {}
     if (s?.S?.objs && s.S.sheet && s.S.pen) {
       const b = sample();
-      S = { ...b, ...s.S, sheet: { ...b.sheet, ...s.S.sheet }, pen: { ...b.pen, ...s.S.pen } };
+      S = { ...b, ...s.S, sheet: { ...b.sheet, ...s.S.sheet }, pen: upgrade({ ...b.pen, ...s.S.pen }, s.rev) };
       A = s.A || {};
       S.objs = S.objs.map((o) => (o.type === 'image' ? { ...IMG, ...o } : o));
     }

@@ -7,7 +7,7 @@ globalThis.ClipperLib = require('clipper-lib');
 const app = path.join(__dirname, '../docs/app/'),
   C = require(app + 'core.js');
 
-const pen = { d: 9, z: 5, lift: 4, vd: 50, vt: 150, acc: 1500, ox: 0, oy: 0 },
+const pen = { d: 9, z: 5, lift: 15, vd: 50, vt: 150, acc: 1500, ox: 0, oy: 0 },
   A5 = { w: 210, h: 148, x: 23, y: 28, m: 5 },
   SHEETS = {
     A5,
@@ -107,5 +107,38 @@ test('traces a picture in every mode', () => {
       t.every((p) => p.every((q) => Number.isFinite(q[0]) && Number.isFinite(q[1]))),
       mode,
     );
+  }
+});
+
+test('lifts the pen by the chosen height between strokes', () => {
+  const lines = [
+    [
+      [20, 20],
+      [60, 20],
+    ],
+    [
+      [20, 60],
+      [60, 60],
+    ],
+    [
+      [20, 100],
+      [60, 100],
+    ],
+  ];
+  for (const lift of [3, 15, 30]) {
+    const cfg = { ...pen, lift },
+      { strokes } = C.plan(lines, A5, cfg);
+    let z = null;
+    const drawn = [],
+      travelled = [];
+    for (const l of C.G.draw(A5, cfg, strokes)) {
+      const m = l.match(/ Z([\d.]+)/);
+      if (m) z = +m[1];
+      else if (/^G1 X/.test(l)) (l.endsWith('F' + pen.vd * 60) ? drawn : travelled).push(z);
+    }
+    assert.deepEqual(drawn, [5, 5, 5]);
+    assert.equal(Math.min(...travelled), 5 + lift);
+    C.verify(program(C.G.draw(A5, cfg, strokes)));
+    C.verify(program(C.G.frame(A5, cfg, C.bounds(strokes))));
   }
 });

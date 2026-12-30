@@ -187,7 +187,7 @@ globalThis.FR = {
   'Drawing speed': 'Vitesse de tracé',
   'Travel speed': 'Vitesse à vide',
   Acceleration: 'Accélération',
-  'Pen lift': 'Levée du stylo',
+  'Pen lift between strokes': 'Levée du stylo entre deux traits',
   'Nozzle above the bed': 'Buse au-dessus du plateau',
   'X offset': 'Correction X',
   'Y offset': 'Correction Y',
@@ -365,8 +365,8 @@ globalThis.FR = {
     'Feuille au ruban de masquage, étrier enfilé par l’avant, porte-stylo glissé par le haut du rail.',
   'The nozzle stops 7 mm above the paper. Slide the pen down to the sheet, then tighten the thumbscrew.':
     'La buse s’arrête à 7 mm du papier. Glisse le stylo jusqu’à la feuille, puis serre la molette.',
-  'One lap around the frame without touching, then the nozzle goes to 5 mm: the carriage rides up 2 mm and its weight presses the tip down. Between strokes, the bed drops 4 mm.':
-    'Un tour du cadre sans toucher, puis la buse passe à 5 mm : le porte-stylo remonte de 2 mm et son poids plaque la pointe. Entre deux traits, le plateau descend de 4 mm.',
+  'One lap around the frame without touching, then the nozzle goes to 5 mm: the carriage rides up 2 mm and its weight presses the tip down. Between strokes, the bed drops 15 mm.':
+    'Un tour du cadre sans toucher, puis la buse passe à 5 mm : le porte-stylo remonte de 2 mm et son poids plaque la pointe. Entre deux traits, le plateau descend de 15 mm.',
   'Take the holder off before the next homing or print, or it will hit the door.':
     'Enlève le support avant le prochain homing ou la prochaine impression, sinon il touche la porte.',
   'Check these before you fit a pen': 'À vérifier avant de poser un stylo',

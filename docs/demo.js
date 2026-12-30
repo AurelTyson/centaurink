@@ -294,8 +294,8 @@
         nx = a.x,
         ny = a.y + axis(D),
         lift = a.up,
-        nz = 5 + 4 * lift,
-        slide = Math.max(0, 2 - 4 * lift);
+        nz = 5 + 15 * lift,
+        slide = Math.max(0, 2 - 15 * lift);
       const N = new T.Vector3(nx, ny, 0);
       const o = { bed: -nz, N, c: [N.clone(), q0], k: [N.clone().add(new T.Vector3(0, 0, slide)), q0], a };
       if (mode === 'explode') {
