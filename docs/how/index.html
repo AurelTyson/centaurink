@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-t>How it works, Centaurink</title>
+    <meta
+      name="description"
+      content="How a printed pen holder and three G-code files turn the Centauri Carbon 2 into a pen plotter."
+      data-ta="content"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How it works, Centaurink" />
+    <meta
+      property="og:description"
+      content="How a printed pen holder and three G-code files turn the Centauri Carbon 2 into a pen plotter."
+    />
+    <meta property="og:url" content="https://aureltyson.github.io/centaurink/how/" />
+    <meta property="og:image" content="https://aureltyson.github.io/centaurink/img/demo.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340d6'/%3E%3Cpath d='M16 27l-5-9 2-12h6l2 12z' fill='%23fff'/%3E%3Cpath d='M16 27l-5-9h10z' fill='%23ff6a2b'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../site.css" />
+    <style>
+      .head {
+        padding-bottom: clamp(36px, 5vw, 64px);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 28px clamp(32px, 6vw, 90px);
+        align-items: center;
+      }
+      .two p {
+        margin-top: 14px;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+      }
+      svg text {
+        font:
+          500 11px 'Schibsted Grotesk',
+          system-ui,
+          sans-serif;
+        fill: var(--ink);
+      }
+      #float {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(18px, 7vw, 110px);
+      }
+      #float figure {
+        margin: 0;
+      }
+      #float b {
+        display: block;
+        font-size: clamp(17px, 2vw, 22px);
+        margin-top: 16px;
+      }
+      #float span {
+        color: var(--soft);
+        font-size: clamp(14px, 1.5vw, 17px);
+        white-space: nowrap;
+      }
+      .r {
+        margin: 0 0 18px;
+      }
+      .r div {
+        height: 28px;
+        border-radius: 4px;
+        background: var(--link);
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .r.o div {
+        background: var(--orange);
+      }
+      .r b {
+        margin-left: calc(100% + 12px);
+        white-space: nowrap;
+        font-size: 19px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 24px;
+      }
+      th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--soft);
+        padding: 0 24px 10px 0;
+      }
+      td {
+        border-top: 1px solid var(--line);
+        padding: 15px 24px 15px 0;
+        vertical-align: top;
+      }
+      td:first-child {
+        font-weight: 700;
+        width: 34%;
+      }
+      @media (max-width: 760px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          display: block;
+          border-top: 1px solid var(--line);
+          padding: 14px 0;
+        }
+        td {
+          display: block;
+          width: auto !important;
+          border: 0;
+          padding: 2px 0;
+        }
+        td:nth-child(3)::before {
+          content: 'Workaround: ';
+          font-weight: 700;
+        }
+        :lang(fr) td:nth-child(3)::before {
+          content: 'Parade : ';
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <nav class="nav">
+        <a class="logo" href="../">Centaurink</a>
+        <div class="links">
+          <a href="../print/" data-t>Print</a>
+          <a href="../guide/" data-t>Guide</a>
+          <a href="../how/" aria-current="page" data-t>How it works</a>
+          <a href="https://github.com/AurelTyson/centaurink">GitHub</a>
+        </div>
+        <span class="lang"
+          ><a href="?lang=en" data-lang="en" lang="en">EN</a><a href="?lang=fr" data-lang="fr" lang="fr">FR</a></span
+        >
+        <a class="btn go" style="color: #1d0b00" href="../app/" data-t>Make a drawing</a>
+      </nav>
+      <div class="head">
+        <div class="in">
+          <h1 data-t>How it works</h1>
+          <p data-t>The printer already knows how to follow lines. The rest is holding a pen without crushing it.</p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="band">
+        <div class="in two">
+          <div>
+            <h2 data-t>A5 fits, A4 does not</h2>
+            <p data-t>
+              The pen sits 51 mm ahead of the nozzle, so it cannot reach the strip at the back of the bed. It leaves 256
+              × 205 mm to draw on.
+            </p>
+          </div>
+          <svg
+            style="max-width: 460px; justify-self: center"
+            viewBox="-24 -6 304 286"
+            role="img"
+            aria-label="256 mm bed seen from above: reachable area of 256 by 205 mm, a landscape A5 sheet inside it, an A4 sheet that sticks out on the sides"
+            data-ta="aria-label"
+          >
+            <defs>
+              <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0V7" stroke="var(--soft)" stroke-width="1.2" opacity=".55" />
+              </pattern>
+            </defs>
+            <rect width="256" height="256" rx="4" fill="var(--tint)" stroke="var(--soft)" />
+            <rect width="256" height="51" fill="url(#h)" />
+            <rect x="58" y="16" width="140" height="19" rx="3" fill="var(--bg)" />
+            <text x="128" y="29" text-anchor="middle" data-t>Out of the pen’s reach</text>
+            <rect y="51" width="256" height="205" fill="var(--cobalt)" opacity=".16" />
+            <rect x="23" y="79.5" width="210" height="148" fill="#fff" stroke="var(--cobalt)" stroke-width="1.5" />
+            <text x="128" y="162" text-anchor="middle" style="fill: #2340d6; font-size: 34px; font-weight: 800">
+              A5
+            </text>
+            <rect
+              x="-20.5"
+              y="48.5"
+              width="297"
+              height="210"
+              fill="none"
+              stroke="var(--orange)"
+              stroke-width="1.5"
+              stroke-dasharray="6 4"
+            />
+            <text x="2" y="66" style="font-size: 14px; font-weight: 800">A4</text>
+            <text x="128" y="274" text-anchor="middle" data-t>Front of the printer</text>
+          </svg>
+        </div>
+      </section>
+      <section class="band tint">
+        <div class="in">
+          <h2 data-t>The weight of the carriage does the pressing</h2>
+          <p style="margin: 14px 0 30px" data-t>
+            You set the pen with the nozzle 7 mm above the paper. The printer draws at 5 mm, so the carriage rides up 2
+            mm on its rail and rests on the tip. Small height errors disappear.
+          </p>
+          <div id="float">
+            <figure>
+              <svg viewBox="0 0 190 160" aria-hidden="true">
+                <rect x="0" y="150" width="190" height="9" fill="var(--ink)" />
+                <path d="M112 78h36v28l-13 16h-10l-13 -16z" fill="var(--soft)" />
+                <path d="M52 62h18v66l-9 22l-9 -22z" fill="var(--orange)" />
+                <path d="M172 122v28M166 122h12M166 150h12" stroke="var(--link)" stroke-width="2" fill="none" />
+              </svg>
+              <figcaption><b data-t>Setting</b><span data-t>nozzle at 7 mm</span></figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 190 160" aria-hidden="true">
+                <rect x="0" y="150" width="190" height="9" fill="var(--ink)" />
+                <path d="M112 86h36v28l-13 16h-10l-13 -16z" fill="var(--soft)" />
+                <path d="M52 62h18v66l-9 22l-9 -22z" fill="var(--orange)" />
+                <path d="M172 130v20M166 130h12M166 150h12" stroke="var(--link)" stroke-width="2" fill="none" />
+              </svg>
+              <figcaption><b data-t>Drawing</b><span data-t>nozzle at 5 mm</span></figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 190 160" aria-hidden="true">
+                <rect x="0" y="150" width="190" height="9" fill="var(--ink)" />
+                <path d="M112 26h36v28l-13 16h-10l-13 -16z" fill="var(--soft)" />
+                <path d="M52 10h18v66l-9 22l-9 -22z" fill="var(--orange)" />
+                <path d="M172 70v80M166 70h12M166 150h12" stroke="var(--link)" stroke-width="2" fill="none" />
+              </svg>
+              <figcaption><b data-t>Travelling</b><span data-t>nozzle at 20 mm</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="in two">
+          <div>
+            <h2 data-t>Why the holder goes on after homing</h2>
+            <p data-t>
+              To home, the head goes all the way to the front, where there is almost no room before the door. While
+              drawing, it stays further back.
+            </p>
+          </div>
+          <div>
+            <div class="r">
+              <span data-t>Space between cover and door while homing</span>
+              <div style="width: 14.4%"><b data-t>6 to 8 mm</b></div>
+            </div>
+            <div class="r o">
+              <span data-t>What the holder adds in front of the cover</span>
+              <div style="width: 66.6%"><b>37 mm</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band tint">
+        <div class="in">
+          <h2 data-t>What the firmware imposes</h2>
+          <table>
+            <thead>
+              <tr>
+                <th data-t>What the printer does</th>
+                <th data-t>What would happen</th>
+                <th data-t>Workaround</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-t>X/Y homing runs into the front left end stop</td>
+                <td data-t>The holder would touch the door and shift the origin</td>
+                <td data-t>Home without the holder</td>
+              </tr>
+              <tr>
+                <td data-t>Z homing happens at the very back, with the bed rising</td>
+                <td data-t>The pen, lower than the nozzle, would be crushed</td>
+                <td data-t>Home without the pen</td>
+              </tr>
+              <tr>
+                <td data-t><code>G28</code> heats the nozzle to 140 °C</td>
+                <td data-t>A hot nozzle 5 mm from the paper</td>
+                <td data-t>Mind your fingers, the nozzle never touches the paper</td>
+              </tr>
+              <tr>
+                <td data-t>A pause inside a file freezes the printer</td>
+                <td data-t>A drawing stuck halfway</td>
+                <td data-t>Separate files instead of a pause</td>
+              </tr>
+              <tr>
+                <td data-t>A sensor detects a removed cover</td>
+                <td data-t>An alert and a blocked resume</td>
+                <td data-t>The holder slips over the cover, which stays on</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer style="padding-bottom: 0">
+      <div class="in">
+        <p data-t>
+          Printer head: simplified mesh taken from
+          <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (GPL-3.0 licence). Printer behaviour:
+          <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>.
+          <a href="https://github.com/AurelTyson/centaurink">Code and models</a> under the GPL-3.0 licence.
+        </p>
+      </div>
+    </footer>
+    <footer>
+      <div class="in">
+        <p data-t><b>Use at your own risk.</b> Hobby project, not affiliated with Elegoo.</p>
+      </div>
+    </footer>
+    <script src="../fr.js"></script>
+    <script src="../i18n.js"></script>
+    <script>
+      I18N.page();
+    </script>
+  </body>
+</html>

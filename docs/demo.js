@@ -1,8 +1,7 @@
-// 3D preview of the pen holder and STL downloads. The meshes are in model.json, in hundredths of a millimetre.
+// 3D preview of the pen holder on the home page. The meshes are in model.json, in hundredths of a millimetre.
 {
   const { loc } = I18N;
-  const $ = (id) => document.getElementById(id),
-    num = (n, d = 1) => n.toFixed(d).replace('.', I18N.comma);
+  const $ = (id) => document.getElementById(id);
   // Spirograph drawn on the A5 sheet, in bed millimetres
   const C = [128, 102.5],
     strokes = [],
@@ -22,75 +21,7 @@
     }
     strokes.push(ring(66), s, ring(14));
   }
-  $('ros').setAttribute(
-    'd',
-    strokes.map((s) => 'M' + s.map((p) => p[0].toFixed(1) + ' ' + (256 - p[1]).toFixed(1)).join('L')).join(''),
-  );
-
   const axis = (d) => 44.64 + (d / 2) * Math.SQRT2;
-  let model = null;
-  const flip = (n) => n === 'clamp' || n === 'gauge';
-  // Triangles in print position, with the lowest corner of the part at (x, y, 0)
-  function laid(n, x = 0, y = 0) {
-    const { p, i } = model[n],
-      q = [],
-      lo = [1e9, 1e9, 1e9],
-      f = flip(n) ? -1 : 1;
-    for (let k = 0; k < p.length; k += 3) {
-      const v = [p[k] / 100, (f * p[k + 1]) / 100, (f * p[k + 2]) / 100];
-      q.push(v);
-      v.forEach((c, j) => (lo[j] = Math.min(lo[j], c)));
-    }
-    for (const v of q) {
-      v[0] += x - lo[0];
-      v[1] += y - lo[1];
-      v[2] -= lo[2];
-    }
-    const t = [];
-    for (let k = 0; k < i.length; k += 3) t.push([q[i[k]], q[i[k + 1]], q[i[k + 2]]]);
-    return t;
-  }
-  function stl(ts) {
-    const b = new DataView(new ArrayBuffer(84 + 50 * ts.length));
-    b.setUint32(80, ts.length, true);
-    ts.forEach(([A, B, D], f) => {
-      const u = B.map((v, j) => v - A[j]),
-        w = D.map((v, j) => v - A[j]);
-      let N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-      const l = Math.hypot(...N) || 1;
-      N = N.map((v) => v / l);
-      [N, A, B, D].forEach((q, a) => q.forEach((v, j) => b.setFloat32(84 + 50 * f + 12 * a + 4 * j, v, true)));
-    });
-    return new Blob([b.buffer], { type: 'model/stl' });
-  }
-  const plate = () => [...laid('clamp'), ...laid('carriage', 78), ...laid('screw', 79, 32)];
-  const files = {
-    gauge: 'gauge.stl',
-    clamp: 'clamp.stl',
-    carriage: 'carriage.stl',
-    screw: 'screw.stl',
-    plate: 'plate.stl',
-  };
-  document.querySelectorAll('button.dl').forEach(
-    (b) =>
-      (b.onclick = () => {
-        const n = b.dataset.f;
-        if (!model) {
-          $('say').textContent = loc('The model is still loading. Try again in a moment.');
-          return;
-        }
-        const a = document.createElement('a'),
-          url = URL.createObjectURL(stl(n === 'plate' ? plate() : laid(n)));
-        a.href = url;
-        a.download = files[n];
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1e4);
-        $('say').textContent = loc('{0} is ready.', files[n]);
-      }),
-  );
-
   async function boot() {
     const v = $('v'),
       msg = $('msg');
@@ -98,7 +29,7 @@
     try {
       ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch (e) {
-      msg.textContent = loc('This browser cannot show the 3D view. You can still read the rest below.');
+      msg.textContent = loc('This browser cannot show the 3D view. The other pages work without it.');
     }
     const res = await fetch('model.json');
     if (!res.ok) throw Error(res.status);
@@ -112,7 +43,7 @@
       got += value.length;
       if (ren) msg.textContent = loc('Loading the 3D model: {0} KB', Math.round(got / 1024));
     }
-    model = JSON.parse(await new Blob(ch).text());
+    const model = JSON.parse(await new Blob(ch).text());
     if (!ren) return;
     const T = THREE,
       sc = new T.Scene(),
@@ -201,21 +132,18 @@
     }
     const clamp = mesh(geo('clamp'), mat(0xff6a2b), 0x9c3306),
       car = new T.Group(),
-      gauge = mesh(geo('gauge'), mat(0xf0f2fb), 0x6d779c);
+      still = matchMedia('(prefers-reduced-motion:reduce)').matches;
     car.add(mesh(geo('carriage'), mat(0xffd23f), 0x8a6a00));
     const green = () => mesh(geo('screw'), mat(0x2fc48d), 0x0a5a3d),
       screw = new T.Group(),
       spin = new T.Group(),
-      sm = green(),
-      loose = green();
+      sm = green();
     sm.position.z = -6;
     spin.add(sm);
     spin.rotation.order = 'ZYX';
     screw.rotation.x = -Math.PI / 2;
     screw.add(spin);
     car.add(screw);
-    loose.position.set(146, 75, 0);
-    sc.add(loose);
     let pen = null,
       D = 9;
     const setPen = (d) => {
@@ -242,9 +170,8 @@
       pen.add(b, k, t, cap);
       pen.position.y = -axis(d);
       car.add(pen);
-      $('ax').textContent = loc('{0} mm, axis at {1} mm', num(d), num(axis(d), 0));
     };
-    sc.add(head, clamp, car, gauge);
+    sc.add(head, clamp, car);
     // State: pen progress along the strokes
     const path = [];
     strokes.forEach((s, k) => {
@@ -260,9 +187,8 @@
           (path[i].up !== path[i - 1].up ? 25 : 0),
       );
     const total = L[L.length - 1];
-    let s = total * 0.6,
-      play = false,
-      fresh = true,
+    let s = still ? total * 0.6 : 0,
+      play = !still,
       mode = 'mount',
       mix = 1,
       from = null,
@@ -287,8 +213,7 @@
         b,
       };
     };
-    const qf = new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), Math.PI),
-      q0 = new T.Quaternion();
+    const q0 = new T.Quaternion();
     function pose() {
       const a = at(s),
         nx = a.x,
@@ -301,11 +226,6 @@
       if (mode === 'explode') {
         o.c = [N.clone().add(new T.Vector3(0, -52, 22)), q0];
         o.k = [N.clone().add(new T.Vector3(0, -112, 34)), q0];
-      }
-      if (mode === 'print') {
-        o.bed = 0;
-        o.c = [new T.Vector3(62, 110, 110), qf];
-        o.k = [new T.Vector3(150, 165, -24), q0];
       }
       return o;
     }
@@ -335,14 +255,6 @@
       }
       head.position.copy(o.N);
       bed.position.z = o.bed;
-      const pr = mode === 'print';
-      head.visible = !pr && $('hd').checked;
-      sheet.visible = ink.visible = !pr;
-      gauge.visible = pr;
-      gauge.position.set(195, 58, 110);
-      gauge.quaternion.copy(qf);
-      pen.visible = screw.visible = !pr;
-      loose.visible = pr;
       lines.forEach((l, k) => l.geometry.setDrawRange(0, k < o.a.k ? 1e9 : k === o.a.k ? o.a.n : 0));
       return o;
     }
@@ -357,27 +269,25 @@
       explode: () => {
         const n = pose().N;
         return [
-          [n.x, n.y - 62, 60],
-          [-330, -235, 120],
+          [n.x - 6, n.y - 74, 48],
+          [-430, -320, 165],
         ];
       },
-      print: () => [
-        [128, 100, 30],
-        [-120, -300, 215],
-      ],
       draw: () => [
-        [128, 118, 38],
-        [-230, -430, 270],
+        [128, 122, 34],
+        [-215, -400, 205],
       ],
     };
-    const fit = () => Math.max(1, 1.28 / cam.aspect);
+    // On a wide screen the text is on the left: the drawing moves to the right
+    const wide = () => innerWidth > 760,
+      fit = () => (wide() ? Math.max(1.02, 2.02 / cam.aspect) : Math.max(1, 1.28 / cam.aspect));
     function go(n) {
       const [t, o] = views[n](),
         z = fit();
       view = n;
       V0 = [ctl.target.clone(), cam.position.clone()];
       V1 = [new T.Vector3(...t), new T.Vector3(...t).add(new T.Vector3(...o).multiplyScalar(z))];
-      vt = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 0;
+      vt = still ? 1 : 0;
       if (vt) jump();
       kick();
     }
@@ -404,34 +314,27 @@
       return { e, l, c, obj, p: new T.Vector3(...p), side, dy };
     };
     const sets = {
-      mount: [
-        mk(loc('Clamp'), clamp, [37, -20, 96], 1, -34),
+      explode: [
+        mk(loc('Clamp'), clamp, [20, -30, 96], -1, -62),
         mk(loc('Carriage'), car, [-13, -52, 50], -1, -6),
         mk(loc('Pen'), car, [-4, -51, 118], -1, -10),
         mk(loc('Thumbscrew'), spin, [8, -8, -3], 1, 26),
         mk(loc('Original cover'), head, [-27, -24, 40], -1, 44),
       ],
-      print: [
-        mk(loc('Clamp, upside down'), clamp, [3, -41, 60], -1, -60),
-        mk(loc('Carriage'), car, [0, -52, 70], 1, -46),
-        mk(loc('Thumbscrew'), loose, [-6, -6, 3], -1, 44),
-        mk(loc('Test gauge'), gauge, [34, -20, 96], 1, 40),
-      ],
     };
-    sets.explode = sets.mount;
     function labels() {
       const W = v.clientWidth,
         H = v.clientHeight,
         small = W < 620,
-        on = play ? [] : sets[mode];
-      for (const q of new Set([...sets.mount, ...sets.print])) {
-        const show = on.includes(q) && q.obj.visible;
+        on = mode === 'explode' ? sets.explode : [];
+      for (const q of sets.explode) {
+        const show = on.includes(q) && !(small && q === sets.explode[2]);
         q.e.style.display = q.l.style.display = q.c.style.display = show ? '' : 'none';
         if (!show) continue;
         const p = q.obj.localToWorld(q.p.clone()).project(cam),
           x = ((p.x + 1) / 2) * W,
           y = ((1 - p.y) / 2) * H,
-          gap = small ? 26 : 58,
+          gap = small ? 22 : 50,
           w = q.e.offsetWidth,
           h = q.e.offsetHeight;
         let lx = q.side > 0 ? x + gap : x - gap - w,
@@ -460,7 +363,7 @@
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (play) {
-        s = Math.min(total, s + dt * 400);
+        s = Math.min(total, s + dt * 260);
         if (s >= total) {
           play = false;
           $('go').textContent = loc('Draw it again');
@@ -486,6 +389,8 @@
         H = v.clientHeight;
       ren.setSize(W, H);
       cam.aspect = W / H;
+      if (wide()) cam.setViewOffset(W, H, -W * 0.21, 0, W, H);
+      else cam.clearViewOffset();
       cam.updateProjectionMatrix();
       if (view && vt >= 1) {
         const [t, o] = views[view]();
@@ -499,36 +404,33 @@
       from = new Map([clamp, car].map((o) => [o, { p: o.position.clone(), q: o.quaternion.clone() }]));
       mode = m;
       mix = 0;
-      document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m));
+      $('parts').setAttribute('aria-pressed', m === 'explode');
     };
-    $('seg').onclick = (e) => {
-      const m = e.target.dataset?.m;
-      if (!m) return;
-      play = false;
-      fresh = true;
-      $('go').textContent = loc('Start a drawing');
-      setMode(m);
-      go(m);
+    $('parts').onclick = () => {
+      const open = mode !== 'explode';
+      if (open && play) {
+        play = false;
+        $('go').textContent = loc('Resume');
+      }
+      setMode(open ? 'explode' : 'mount');
+      go(open ? 'explode' : 'draw');
     };
     $('go').onclick = () => {
       if (play) {
         play = false;
         $('go').textContent = loc('Resume');
-        kick();
         return;
       }
-      if (mode !== 'mount') setMode('mount');
-      if (s >= total || fresh) s = 0;
-      fresh = false;
+      if (mode !== 'mount') {
+        setMode('mount');
+        go('draw');
+      }
+      if (s >= total) s = 0;
       play = true;
       $('go').textContent = loc('Pause');
-      go('draw');
-    };
-    $('hd').onchange = kick;
-    $('di').oninput = (e) => {
-      setPen(+e.target.value);
       kick();
     };
+    if (still) $('go').textContent = loc('Resume');
     ctl.addEventListener('change', kick);
     ctl.addEventListener('start', () => {
       vt = 1;
@@ -538,8 +440,8 @@
     msg.remove();
     cam.aspect = v.clientWidth / v.clientHeight;
     {
-      const [t, o] = views.mount();
-      view = 'mount';
+      const [t, o] = views.draw();
+      view = 'draw';
       V1 = [new T.Vector3(...t), new T.Vector3(...t).add(new T.Vector3(...o).multiplyScalar(fit()))];
       jump();
     }

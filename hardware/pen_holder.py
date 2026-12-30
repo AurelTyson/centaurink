@@ -200,17 +200,13 @@ def write_stl(path, m):
 
 def print_ready():
     """Every part the way it goes on the bed: no supports needed."""
-    c = clamp()
-    gauge = c.intersect(box(-60, 60, -60, 5, TOP - 16, TOP + 1)).clean()
-
     def lay(part, x=0, y=0, flip=False):
         if flip:
             part = part.rotate((180, 0, 0))
         b = part.bounding_box()
         return part.translate((x - b[0], y - b[1], -b[2]))
 
-    parts = {"gauge": lay(solid(gauge), flip=True), "clamp": lay(solid(c), flip=True),
-             "carriage": lay(carriage()), "screw": lay(screw())}
+    parts = {"clamp": lay(solid(clamp()), flip=True), "carriage": lay(carriage()), "screw": lay(screw())}
     parts["plate"] = parts["clamp"] + lay(parts["carriage"], 78) + lay(parts["screw"], 79, 32)
     return parts
 

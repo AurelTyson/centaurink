@@ -1,4 +1,4 @@
-// French texts of both pages, by English text
+// French texts of all the pages, by English text
 globalThis.FR = {
   Black: 'Noir',
   Blue: 'Bleu',
@@ -33,19 +33,19 @@ globalThis.FR = {
   'Load “{0}”': 'Charger « {0} »',
   '“{0}” is not installed, or the browser does not show it.':
     '« {0} » n’est pas installée, ou le navigateur ne la montre pas.',
-  'No font found here. Try Google Fonts.': 'Aucune police trouvée ici. Essaie Google Fonts.',
+  'No font found here. Try Google Fonts.': 'Aucune police trouvée ici. Essayez Google Fonts.',
   Font: 'Police',
   'Font source': 'Source des polices',
   'Search for a font': 'Chercher une police',
   'Import a font (.ttf, .otf)': 'Importer une police (.ttf, .otf)',
-  'Brush over the photo to correct it': 'Passe le pinceau sur la photo pour corriger',
+  'Brush over the photo to correct it': 'Passez le pinceau sur la photo pour corriger',
   'Photo with its subject cut out. Paint to keep or remove an area.':
-    'Photo avec le sujet détouré. Peins pour garder ou enlever une zone.',
+    'Photo avec le sujet détouré. Peignez pour garder ou enlever une zone.',
   Brush: 'Pinceau',
   'Brush size': 'Taille du pinceau',
-  'Clear my corrections': 'Effacer mes corrections',
+  'Clear my corrections': 'Effacer les corrections',
   'The photo stays in your browser. It is not sent anywhere.':
-    'La photo reste dans ton navigateur, elle n’est envoyée nulle part.',
+    'La photo reste dans le navigateur, elle n’est envoyée nulle part.',
   Text: 'Texte',
   'Smooth the curves of the letters': 'Arrondir les courbes des lettres',
   Rectangle: 'Rectangle',
@@ -63,7 +63,7 @@ globalThis.FR = {
   'The offsets move the whole drawing, for when file 2 does not land 10 mm from the corner.':
     'Les corrections décalent tout le dessin si le fichier 2 ne tombe pas à 10 mm du coin.',
   'Place the sheet {0} mm from the left edge of the bed and {1} mm from its front edge. File 2 checks the position.':
-    'Pose la feuille à {0} mm du bord gauche du plateau et {1} mm du bord avant. Le fichier 2 vérifie la position.',
+    'Posez la feuille à {0} mm du bord gauche du plateau et {1} mm du bord avant. Le fichier 2 vérifie la position.',
   'The top {0} mm of the sheet stay out of reach.': 'Le haut de la feuille reste hors de portée sur {0} mm.',
   drawing: 'dessin',
   prepare: 'preparation',
@@ -76,9 +76,9 @@ globalThis.FR = {
   'One lap around the frame without touching the sheet, then {0} strokes, about {1}.':
     'Un tour du cadre sans toucher la feuille, puis {0} traits, environ {1}.',
   'Before you start it, change the pen and run file 2 again.':
-    'Avant de lancer, change de stylo et relance le fichier 2.',
+    'Avant de lancer, changez de stylo et relancez le fichier 2.',
   'Add a text, a drawing or a picture to generate the files.':
-    'Ajoute un texte, un dessin ou une image pour générer les fichiers.',
+    'Ajoutez un texte, un dessin ou une image pour générer les fichiers.',
   '{0} more lines': '{0} lignes de plus',
   'File refused: {0}': 'Fichier refusé : {0}',
   'Files refused by the safety check: {0}': 'Fichiers refusés par le contrôle de sécurité : {0}',
@@ -90,7 +90,7 @@ globalThis.FR = {
   ': ': ' : ',
   'README.txt': 'LISEZ-MOI.txt',
   'Creation opened. “Undo” brings the previous one back.': 'Création ouverte. « Annuler » ramène la précédente.',
-  'Your current pen and machine settings are kept.': 'Tes réglages de stylo et de machine actuels sont gardés.',
+  'Your current pen and machine settings are kept.': 'Les réglages actuels du stylo et de la machine sont gardés.',
   '{0} unreadable item was skipped.': '{0} élément illisible ignoré.',
   '{0} unreadable items were skipped.': '{0} éléments illisibles ignorés.',
   'Creation saved: {0}': 'Création enregistrée : {0}',
@@ -102,17 +102,17 @@ globalThis.FR = {
   Other: 'Autre',
   'This font could not be loaded.': 'Cette police n’a pas pu être chargée.',
   'This font could not be read. Try a .ttf or .otf file.':
-    'Cette police n’a pas pu être lue. Essaie un fichier .ttf ou .otf.',
+    'Cette police n’a pas pu être lue. Essayez un fichier .ttf ou .otf.',
   'The texts in this SVG are skipped: convert them to paths before you import it.':
-    'Les textes de ce SVG sont ignorés : convertis-les en tracés avant l’import.',
+    'Les textes de ce SVG sont ignorés : convertissez-les en tracés avant l’import.',
   'SVG added.': 'SVG ajouté.',
   'This SVG holds no readable path.': 'Ce SVG ne contient aucun tracé lisible.',
   'Photo added: its subject is cut out, then redrawn in lines. The first time, 5 MB have to load.':
     'Photo ajoutée : le sujet est détouré puis redessiné au trait. La première fois, il faut charger 5 Mo.',
   'Drawing added.': 'Dessin ajouté.',
-  'This picture could not be read. Try a JPEG or a PNG.': 'Cette image n’a pas pu être lue. Essaie un JPEG ou un PNG.',
+  'This picture could not be read. Try a JPEG or a PNG.': 'Cette image n’a pas pu être lue. Essayez un JPEG ou un PNG.',
   'The drawing model could not be loaded. Check your connection, then change the rendering to try again.':
-    'Le modèle de dessin n’a pas pu être chargé. Vérifie la connexion, puis change de rendu pour réessayer.',
+    'Le modèle de dessin n’a pas pu être chargé. Vérifiez la connexion, puis changez de rendu pour réessayer.',
   'The sketch and the cut-out need the browser’s graphics acceleration (WebGL). Meanwhile, the picture is drawn with hatching.':
     'Le croquis et le détourage ont besoin de l’accélération graphique (WebGL) du navigateur. En attendant, l’image est tracée en hachures.',
   'Preparing the drawing…': 'Préparation du tracé…',
@@ -120,7 +120,7 @@ globalThis.FR = {
   'Out of the pen’s reach': 'Hors de portée du stylo',
   Done: 'Terminer',
   Draw: 'Dessiner',
-  'Draw on the sheet, then press Done.': 'Dessine sur la feuille, puis appuie sur Terminer.',
+  'Draw on the sheet, then press Done.': 'Dessinez sur la feuille, puis appuyez sur Terminer.',
   Shape: 'Forme',
   Picture: 'Image',
   'Empty text': 'Texte vide',
@@ -191,7 +191,7 @@ globalThis.FR = {
   'Nozzle above the bed': 'Buse au-dessus du plateau',
   'X offset': 'Correction X',
   'Y offset': 'Correction Y',
-  'Your text': 'Ton texte',
+  'Your text': 'Votre texte',
   Simulate: 'Simuler le tracé',
   Pause: 'Pause',
   Prepare: 'Préparation',
@@ -199,7 +199,7 @@ globalThis.FR = {
     'Homing, puis le plateau descend. La machine chauffe la buse à 140 °C pour le homing, c’est imposé : attention aux doigts ensuite. À faire une seule fois par séance.',
   'Set the pen': 'Réglage du stylo',
   'Before you start it, fit the sheet and the holder, without the pen. Then slide the pen down to the paper and tighten the thumbscrew. The tip should land 10 mm from both edges of the front left corner. If not, move the sheet.':
-    'Avant de lancer, pose la feuille et le support, sans le stylo. Ensuite, glisse le stylo jusqu’au papier et serre la molette. La pointe doit tomber à 10 mm des deux bords du coin avant gauche : sinon, décale la feuille.',
+    'Avant de lancer, posez la feuille et le support, sans le stylo. Ensuite, glissez le stylo jusqu’au papier et serrez la molette. La pointe doit tomber à 10 mm des deux bords du coin avant gauche : sinon, décalez la feuille.',
   'Holder on': 'Support posé',
   'Holder off': 'Sans support',
   'File copied.': 'Fichier copié.',
@@ -207,25 +207,25 @@ globalThis.FR = {
   'Every time you start a file: same side of the plate, levelling unticked.':
     'À chaque lancement : même face de plateau, nivellement décoché.',
   'For another drawing with the same pen: change the sheet and start its file 3 directly.':
-    'Pour un autre dessin avec le même stylo : change la feuille et lance directement son fichier 3.',
+    'Pour un autre dessin avec le même stylo : changez la feuille et lancez directement son fichier 3.',
   'Always start again from file 1 after switching the printer on, printing a part or cancelling a file.':
-    'Repars toujours du fichier 1 après avoir allumé la machine, imprimé une pièce ou annulé un fichier.',
-  'Take the holder off before any homing or print.': 'Retire le support avant tout homing ou toute impression.',
+    'Repartez toujours du fichier 1 après avoir allumé la machine, imprimé une pièce ou annulé un fichier.',
+  'Take the holder off before any homing or print.': 'Retirez le support avant tout homing ou toute impression.',
   'If you cancel a file, take the holder off and start again from file 1.':
-    'Si tu annules un fichier, retire le support et reprends au fichier 1.',
+    'Si vous annulez un fichier, retirez le support et reprenez au fichier 1.',
   'The drawing is still being prepared. Try again in a moment.':
-    'Le tracé se prépare encore, réessaie dans un instant.',
+    'Le tracé se prépare encore, réessayez dans un instant.',
   'Files ready. Unzip them and copy the .gcode files to the USB stick.':
-    'Fichiers prêts. Décompresse le .zip et copie les .gcode sur la clé USB.',
+    'Fichiers prêts. Décompressez le .zip et copiez les .gcode sur la clé USB.',
   'This creation comes from a newer version of Centaurink. Reload the page, then try again.':
-    'Cette création vient d’une version plus récente du traceur. Recharge la page, puis réessaie.',
+    'Cette création vient d’une version plus récente du traceur. Rechargez la page, puis réessayez.',
   'This file is not a Centaurink creation, or it is damaged.':
     'Ce fichier n’est pas une création du traceur, ou il est abîmé.',
   'The font list could not be loaded. Reload the page.':
-    'La liste des polices n’a pas pu être chargée. Recharge la page.',
+    'La liste des polices n’a pas pu être chargée. Rechargez la page.',
   'Centaurink, G-code generator for pen plotting': 'Centaurink, générateur de G-code pour stylo',
   'Draw with a pen on your Elegoo Centauri Carbon 2: lay out a sheet with text, shapes, photos or SVG files, then download the G-code. Everything happens in your browser.':
-    'Dessine au stylo avec ton Elegoo Centauri Carbon 2 : compose une feuille avec du texte, des formes, des photos ou des SVG, et télécharge le G-code. Tout se passe dans ton navigateur.',
+    'Dessinez au stylo avec une Elegoo Centauri Carbon 2 : composez une feuille avec du texte, des formes, des photos ou des SVG, et téléchargez le G-code. Tout se passe dans le navigateur.',
   'Undo (Ctrl+Z)': 'Annuler (Ctrl+Z)',
   'Redo (Ctrl+Shift+Z)': 'Rétablir (Ctrl+Maj+Z)',
   Undo: 'Annuler',
@@ -245,52 +245,29 @@ globalThis.FR = {
   'G-code files': 'Fichiers G-code',
   'Download the files (.zip)': 'Télécharger les fichiers (.zip)',
   '<b>Always start with file 1</b> after switching the printer on, printing a part or cancelling a file. Without it, the head sets off from a wrong position.':
-    '<b>Pars toujours du fichier 1</b> après avoir allumé la machine, imprimé une pièce ou annulé un fichier. Sans lui, la tête démarre d’une fausse position.',
+    '<b>Partez toujours du fichier 1</b> après avoir allumé la machine, imprimé une pièce ou annulé un fichier. Sans lui, la tête démarre d’une fausse position.',
   '<b>Take the holder off before file 1</b> and before any print, or it will hit the door.':
-    '<b>Retire le support avant le fichier 1</b> et avant toute impression, sinon il tape la porte.',
+    '<b>Retirez le support avant le fichier 1</b> et avant toute impression, sinon il tape la porte.',
   '<b>Another drawing with the same pen?</b> Change the sheet and start its file 3 directly.':
-    '<b>Un autre dessin avec le même stylo ?</b> Change la feuille et lance directement son fichier 3.',
+    '<b>Un autre dessin avec le même stylo ?</b> Changez la feuille et lancez directement son fichier 3.',
   'Keep the same side of the plate and leave levelling unticked.':
-    'Garde la même face de plateau et laisse le nivellement décoché.',
+    'Gardez la même face de plateau et laissez le nivellement décoché.',
   'Show the G-code': 'Voir le G-code',
   'File to show': 'Fichier à afficher',
   'Copy this file': 'Copier ce fichier',
   'For your first try, run the three files without the holder or the pen, with a hand near the stop button. Hobby project, not affiliated with Elegoo: you use it at your own risk.':
-    'Pour ton premier essai, lance les trois fichiers sans support ni stylo, la main près de l’arrêt. Projet amateur, sans lien avec Elegoo : tu l’utilises sous ta responsabilité.',
-  'The holder to print is on the <a href="../">pen holder page</a>, the source code on <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (GPL-3.0 licence). Limits and commands come from the <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>.':
-    'Le support à imprimer est sur la <a href="../">page du porte-stylo</a>, le code source sur <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (licence GPL-3.0). Limites et commandes relevées dans le <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware publié par Elegoo</a>.',
+    'Pour un premier essai, lancez les trois fichiers sans support ni stylo, la main près de l’arrêt. Projet amateur, sans lien avec Elegoo : vous l’utilisez sous votre responsabilité.',
+  'The holder to print is on the <a href="../print/">pen holder page</a>, the source code on <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (GPL-3.0 licence). Limits and commands come from the <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>.':
+    'Le support à imprimer est sur la <a href="../print/">page du porte-stylo</a>, le code source sur <a href="https://github.com/AurelTyson/centaurink">GitHub</a> (licence GPL-3.0). Limites et commandes relevées dans le <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware publié par Elegoo</a>.',
   'Mac and Google Fonts are drawn by the browser, then traced here. Single-line fonts: EMS (S. Michaels, W. Oskay) and Relief SingleLine (isdaT) under the OFL licence, Hershey (A. V. Hershey, adapted to SVG by W. Oskay).':
     'Les polices du Mac et de Google Fonts sont écrites par le navigateur puis vectorisées ici. Polices à trait unique : EMS (S. Michaels, W. Oskay) et Relief SingleLine (isdaT) sous licence OFL, Hershey (A. V. Hershey, adaptées en SVG par W. Oskay).',
   'Photos: the sketch is drawn by <a href="https://github.com/xavysp/TEED">TEED</a> (X. Soria, MIT licence) and the subject is cut out by <a href="https://github.com/xuebinqin/U-2-Net">U²-Net</a> (X. Qin, Apache 2.0 licence). Both models run in your browser.':
-    'Photos : le croquis est dessiné par <a href="https://github.com/xavysp/TEED">TEED</a> (X. Soria, licence MIT) et le sujet détouré par <a href="https://github.com/xuebinqin/U-2-Net">U²-Net</a> (X. Qin, licence Apache 2.0). Les deux modèles tournent dans ton navigateur.',
+    'Photos : le croquis est dessiné par <a href="https://github.com/xavysp/TEED">TEED</a> (X. Soria, licence MIT) et le sujet détouré par <a href="https://github.com/xuebinqin/U-2-Net">U²-Net</a> (X. Qin, licence Apache 2.0). Les deux modèles tournent dans le navigateur.',
   'Centaurink, the Centauri Carbon 2 draws with a pen': 'Centaurink, la Centauri Carbon 2 dessine au stylo',
-  'A fully 3D-printed pen holder and a G-code generator that turn the Elegoo Centauri Carbon 2 into a pen plotter. 3D demo, STL files and source code.':
-    'Un porte-stylo entièrement imprimé en 3D et un générateur de G-code pour transformer l’Elegoo Centauri Carbon 2 en pen plotter. Démo 3D, fichiers STL et code source.',
-  'Source code': 'Code source',
   'Make a drawing': 'Créer un dessin',
-  'The Centauri <span class="nw">Carbon 2</span> can draw with a pen':
-    'La Centauri <span class="nw">Carbon 2</span> peut dessiner au stylo',
   '<b>Use at your own risk.</b> Hobby project, not affiliated with Elegoo.':
-    '<b>À utiliser à tes propres risques.</b> Projet amateur, sans lien avec Elegoo.',
-  'Three parts printed in PETG, no screw or nut to buy, and an online G-code generator. The holder goes on by hand after homing and comes off before any print.':
-    'Trois pièces imprimées en PETG, sans vis ni écrou à acheter, et un générateur de G-code en ligne. Le support se pose à la main après le homing et se retire avant toute impression.',
-  '3D preview: the pen holder fitted on the Centauri Carbon 2 toolhead, above an A5 sheet':
-    'Aperçu 3D : le porte-stylo monté sur la tête de la Centauri Carbon 2, au-dessus d’une feuille A5',
+    '<b>À utiliser à vos propres risques.</b> Projet amateur, sans lien avec Elegoo.',
   'Loading the 3D model…': 'Chargement du modèle 3D…',
-  Fitted: 'Monté',
-  Exploded: 'Éclaté',
-  'To print': 'À imprimer',
-  'Start a drawing': 'Lancer un dessin',
-  'Show the head': 'Tête visible',
-  'of drawing area with a 9 mm pen': 'de zone de dessin avec un stylo de 9 mm',
-  '0 supports': '0 support',
-  'needed to print the three parts': 'd’impression pour les trois pièces',
-  'between nozzle and sheet while drawing': 'entre la buse et la feuille pendant le tracé',
-  '0 screws': '0 vis',
-  'to buy: the thumbscrew is printed too': 'à acheter : la molette de serrage est imprimée aussi',
-  'Five firmware behaviours to work around': 'Cinq comportements du firmware à contourner',
-  'Found in the code published by Elegoo. The printer understands Klipper syntax, so the drawing itself is easy: the tricky parts come before and after.':
-    'Relevés dans le code publié par Elegoo. La machine comprend la syntaxe Klipper, donc le tracé lui-même ne pose pas de problème : tout se joue avant et après.',
   'What the printer does': 'Ce que fait la machine',
   'What would happen': 'Ce qui arriverait',
   Workaround: 'Parade',
@@ -303,108 +280,135 @@ globalThis.FR = {
   '<code>G28</code> heats the nozzle to 140 °C': '<code>G28</code> chauffe la buse à 140 °C',
   'A hot nozzle 5 mm from the paper': 'Une buse chaude à 5 mm du papier',
   'Mind your fingers, the nozzle never touches the paper': 'Attention aux doigts, la buse ne touche jamais le papier',
-  'Resuming after a pause sends the head to the waste bin': 'La reprise après pause renvoie la tête au bac à déchets',
-  'A needless trip above the drawing, and maybe some heating':
-    'Trajet inutile au-dessus du dessin, et chauffe possible',
   'Separate files instead of a pause': 'Des fichiers séparés au lieu de la pause',
   'A sensor detects a removed cover': 'Un capteur détecte le retrait du capot',
   'An alert and a blocked resume': 'Une alerte et une reprise bloquée',
   'The holder slips over the cover, which stays on': 'Le support s’enfile par-dessus le capot, qui reste en place',
-  'Fitted too early, the holder would hit the door': 'Posé trop tôt, le support toucherait la porte',
-  'With the head all the way to the front, there is very little room ahead of the cover. While drawing, the head stays further back and the thumbscrew keeps clear of the door.':
-    'Quand la tête est tout à l’avant, il reste très peu de place devant le capot. Pendant le dessin, la tête reste plus en arrière et la molette passe à bonne distance.',
-  'Free space between cover and door': 'Espace libre entre le capot et la porte',
-  'How far the thumbscrew sticks out from the cover': 'Dépassement de la molette devant le capot',
-  'Clearance to the door while drawing': 'Marge avec la porte pendant le dessin',
   '6 to 8 mm': '6 à 8 mm',
-  '20 to 22 mm': '20 à 22 mm',
-  'At the back, the arms stop 4.6 mm before the blocks that carry the X axis. That is what limits their length.':
-    'À l’arrière, les bras s’arrêtent 4,6 mm avant les blocs qui portent l’axe X. C’est ce qui limite leur longueur.',
-  'A5 fits whole, A4 does not': 'L’A5 tient en entier, pas l’A4',
-  'The pen sits 51 mm ahead of the nozzle, so it cannot reach the strip at the back of the bed.':
-    'Le stylo est 51 mm devant la buse : la bande du fond du plateau lui est inaccessible.',
   '256 mm bed seen from above: reachable area of 256 by 205 mm, a landscape A5 sheet inside it, an A4 sheet that sticks out on the sides':
     'Plateau de 256 mm vu de dessus : zone atteignable de 256 par 205 mm, une feuille A5 paysage à l’intérieur, une A4 qui dépasse sur les côtés',
   'Front of the printer': 'Avant de l’imprimante',
-  'Four files, starting with the gauge': 'Quatre fichiers, en commençant par le gabarit',
-  'Settings to start with: PETG, 0.2 mm layers, 4 walls, 30% infill, but 100% for the thumbscrew. No supports. Weights are maximums, worked out for solid parts.':
-    'Réglages de départ : PETG, couches de 0,2 mm, 4 parois, 30 % de remplissage, sauf la molette à 100 %. Aucun support d’impression. Les masses sont des maximums, calculés pour des pièces pleines.',
-  'Test gauge': 'Gabarit d’essai',
   Clamp: 'Étrier',
   Carriage: 'Porte-stylo',
   Thumbscrew: 'Molette',
-  'The top 16 mm of the clamp. It checks the fit on your cover for next to nothing.':
-    'Les 16 mm du haut de l’étrier. Il valide l’ajustement sur ton capot pour presque rien.',
-  'It caps the cover. Two pads grip the fixed shell behind the magnetic cover, so that taking the clamp off does not pull the cover away.':
-    'Il coiffe le capot. Deux bossages serrent la coque fixe, derrière le capot aimanté, pour ne pas l’arracher au retrait.',
-  'It slides on the rail of the clamp. Its V centres pens from 7 to 10.5 mm. The thread for the thumbscrew is printed in it.':
-    'Il glisse sur le rail de l’étrier. Son V centre les stylos de 7 à 10,5 mm. Le filetage de la molette est imprimé dedans.',
-  'Its large 12 mm thread, with a 3 mm pitch, tightens with two fingers and pushes the pen into the V.':
-    'Son gros filetage de 12 mm, au pas de 3 mm, se serre du bout des doigts et pousse le stylo au fond du V.',
-  Size: 'Taille',
-  Weight: 'Masse',
-  Position: 'Pose',
-  '14 g at most': '14 g au plus',
   '31 g at most': '31 g au plus',
   '26 g at most': '26 g au plus',
-  'upside down, top on the bed': 'à l’envers, dessus sur le plateau',
-  'upright, as in use': 'debout, comme à l’usage',
-  'thread up': 'filetage vers le haut',
   'Download the STL': 'Télécharger le STL',
-  'The three parts on one plate (STL)': 'Les trois pièces sur un plateau (STL)',
-  'Parametric model and STL files on GitHub': 'Modèle paramétrique et STL sur GitHub',
-  'One drawing, from homing to removal': 'Un dessin, du homing au retrait',
-  'The files come from the <a href="app/">G-code generator</a>.':
-    'Les fichiers viennent du <a href="app/">générateur de G-code</a>.',
   'Get ready': 'Préparer',
   Fit: 'Installer',
   Adjust: 'Régler',
   'Take off': 'Retirer',
-  'File 1': 'Fichier 1',
   'By hand': 'À la main',
   'File 2': 'Fichier 2',
-  'File 3': 'Fichier 3',
-  'Homing without the holder, then the bed goes down. The nozzle stays hot for a while.':
-    'Homing sans support, puis le plateau descend. La buse reste chaude un moment.',
-  'Tape the sheet down, slip the clamp on from the front, slide the carriage in from the top of the rail.':
-    'Feuille au ruban de masquage, étrier enfilé par l’avant, porte-stylo glissé par le haut du rail.',
-  'The nozzle stops 7 mm above the paper. Slide the pen down to the sheet, then tighten the thumbscrew.':
-    'La buse s’arrête à 7 mm du papier. Glisse le stylo jusqu’à la feuille, puis serre la molette.',
-  'One lap around the frame without touching, then the nozzle goes to 5 mm: the carriage rides up 2 mm and its weight presses the tip down. Between strokes, the bed drops 15 mm.':
-    'Un tour du cadre sans toucher, puis la buse passe à 5 mm : le porte-stylo remonte de 2 mm et son poids plaque la pointe. Entre deux traits, le plateau descend de 15 mm.',
-  'Take the holder off before the next homing or print, or it will hit the door.':
-    'Enlève le support avant le prochain homing ou la prochaine impression, sinon il touche la porte.',
-  'Check these before you fit a pen': 'À vérifier avant de poser un stylo',
-  'Cover dimensions': 'Les cotes du capot',
-  'Running the files one after another': 'L’enchaînement des fichiers',
-  'Grip of the clamp': 'La tenue de l’étrier',
-  'The thread': 'Le filetage',
-  'PETG under pressure': 'Le PETG sous pression',
-  'The top lid': 'Le couvercle supérieur',
-  'They come from the 3D model published by OpenCentauri. The gauge quickly tells you whether your cover matches. If it does not, measure: 61 mm wide, 37.4 mm from the nozzle to the front face, 106.6 mm from the nozzle tip to the top of the cover.':
-    'Elles viennent du modèle 3D publié par OpenCentauri. Le gabarit te dit en quelques minutes si ton capot correspond. Sinon, mesure : 61 mm de large, 37,4 mm de la buse à la face avant, 106,6 mm de la pointe de la buse au dessus du capot.',
-  'A file without <code>G28</code> starts without homing again. Always run file 1 first after switching the printer on, printing a part or cancelling a file: without it, the head sets off from a wrong position. For your first try, run the three files without the holder, with a hand near the stop button.':
-    'Un fichier sans <code>G28</code> démarre sans refaire le homing. Lance toujours le fichier 1 en premier après avoir allumé la machine, imprimé une pièce ou annulé un fichier : sans lui, la tête démarre d’une fausse position. Pour ton premier essai, lance les trois fichiers sans support, la main près de l’arrêt.',
-  'I estimate the grip at about 5 N per arm in PETG, for expected forces under 1 N. If it slips or is too tight, a single parameter in the script fixes it.':
-    'J’estime le serrage à environ 5 N par bras en PETG, pour des efforts attendus sous 1 N. S’il glisse ou force, un seul paramètre du script le corrige.',
-  'The clearance is 0.3 mm. Turn the thumbscrew by hand before you fit the holder. If it is stiff, print it again on its own at 98% in X and Y in the slicer. If it is loose, use 101%.':
-    'Le jeu est de 0,3 mm. Visse la molette à la main avant de monter le support. Si elle force, réimprime-la seule à 98 % en X et Y dans le slicer. Si elle flotte, passe à 101 %.',
-  'It relaxes when it stays clamped for long. Loosen the thumbscrew and take the clamp off between sessions.':
-    'Il se détend s’il reste serré longtemps. Desserre la molette et retire l’étrier entre deux séances.',
-  'A 140 mm pen stands about 25 mm above the clamp. If the lid gets in its way, take the lid off while you draw.':
-    'Un stylo de 140 mm dépasse d’environ 25 mm au-dessus de l’étrier. Si le couvercle le gêne, retire-le le temps du dessin.',
   'Printer head: simplified mesh taken from <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (GPL-3.0 licence). Printer behaviour: <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware published by Elegoo</a>. <a href="https://github.com/AurelTyson/centaurink">Code and models</a> under the GPL-3.0 licence.':
     'Tête de l’imprimante : maillage allégé tiré de <a href="https://github.com/OpenCentauri/cad">OpenCentauri/cad</a> (licence GPL-3.0). Comportements de la machine : <a href="https://github.com/elegooofficial/CentauriCarbon2">firmware publié par Elegoo</a>. <a href="https://github.com/AurelTyson/centaurink">Code et modèles</a> sous licence GPL-3.0.',
-  'The model is still loading. Try again in a moment.': 'Le modèle charge encore, réessaie dans un instant.',
-  '{0} is ready.': '{0} est prêt.',
-  'This browser cannot show the 3D view. You can still read the rest below.':
-    'Ce navigateur n’affiche pas la 3D. Le reste de la page est lisible ci-dessous.',
   'Loading the 3D model: {0} KB': 'Chargement du modèle 3D : {0} Ko',
-  '{0} mm, axis at {1} mm': '{0} mm, axe à {1} mm',
   'Draw it again': 'Relancer le dessin',
   Resume: 'Reprendre',
   'Original cover': 'Capot d’origine',
-  'Clamp, upside down': 'Étrier, à l’envers',
   'The 3D model could not be loaded. Reload the page to try again.':
-    'Le modèle 3D n’a pas pu être chargé. Recharge la page pour réessayer.',
+    'Le modèle 3D n’a pas pu être chargé. Rechargez la page pour réessayer.',
+  'Your Centauri <span class="nw">Carbon 2</span> can draw':
+    'La Centauri <span class="nw">Carbon 2</span> sait dessiner',
+  'Print the holder, pick a text or a photo, and let the printer hold the pen.':
+    'Imprimez le support, choisissez un texte ou une photo, et laissez la machine tenir le stylo.',
+  'A fully 3D-printed pen holder and a G-code generator that turn the Elegoo Centauri Carbon 2 into a pen plotter.':
+    'Un porte-stylo entièrement imprimé en 3D et un générateur de G-code pour transformer l’Elegoo Centauri Carbon 2 en pen plotter.',
+  '3D preview: the pen holder fitted on the Centauri Carbon 2 toolhead, drawing on an A5 sheet':
+    'Aperçu 3D : le porte-stylo monté sur la tête de la Centauri Carbon 2, en train de dessiner sur une feuille A5',
+  'See the parts': 'Voir les pièces',
+  'Print the holder': 'Imprimer le support',
+  Print: 'Imprimer',
+  'How it works': 'Comprendre',
+  'This browser cannot show the 3D view. The other pages work without it.':
+    'Ce navigateur n’affiche pas la 3D. Les autres pages fonctionnent sans elle.',
+  'Print the pen holder, Centaurink': 'Imprimer le porte-stylo, Centaurink',
+  'STL files of the pen holder for the Elegoo Centauri Carbon 2, with print settings.':
+    'Fichiers STL du porte-stylo pour l’Elegoo Centauri Carbon 2, avec les réglages d’impression.',
+  'Three parts, all on one plate. No screw or nut to buy: the thumbscrew is printed too.':
+    'Trois pièces, sur un seul plateau. Ni vis ni écrou à acheter : la molette est imprimée aussi.',
+  'Download the plate (STL)': 'Télécharger le plateau (STL)',
+  '62 g at most, 104 × 56 × 94 mm': '62 g au plus, 104 × 56 × 94 mm',
+  'The three parts laid out on the bed': 'Les trois pièces posées sur le plateau',
+  'Print settings': 'Réglages d’impression',
+  Material: 'Matière',
+  Layers: 'Couches',
+  '0.2 mm': '0,2 mm',
+  Walls: 'Parois',
+  Infill: 'Remplissage',
+  'Thumbscrew infill': 'Remplissage de la molette',
+  Supports: 'Supports',
+  None: 'Aucun',
+  'One part at a time': 'Pièce par pièce',
+  'Grips the cover of the toolhead.': 'Il serre le capot de la tête.',
+  'Slides on the clamp and holds pens from 7 to 10.5 mm.': 'Il glisse sur l’étrier et tient les stylos de 7 à 10,5 mm.',
+  'Locks the pen, by hand.': 'Elle bloque le stylo, à la main.',
+  '5 g at most': '5 g au plus',
+  'If it does not fit': 'Si ça ne va pas',
+  'The thumbscrew is stiff or loose': 'La molette force ou flotte',
+  'Print it again on its own, at 98% in X and Y if it is stiff, at 101% if it is loose.':
+    'Réimprimez-la seule, à 98 % en X et Y si elle force, à 101 % si elle flotte.',
+  'The clamp does not match the cover': 'L’étrier ne va pas sur le capot',
+  'The cover should be 61 mm wide, with 37.4 mm from the nozzle to the front face and 106.6 mm from the nozzle tip to the top. If yours differs, change these dimensions in the model.':
+    'Le capot doit faire 61 mm de large, 37,4 mm de la buse à la face avant et 106,6 mm de la pointe de la buse au dessus. Si le vôtre est différent, changez ces cotes dans le modèle.',
+  'The clamp slips or is too tight': 'L’étrier glisse ou serre trop',
+  'A single parameter sets the grip in the <a href="https://github.com/AurelTyson/centaurink/tree/main/hardware">parametric model</a>.':
+    'Un seul paramètre règle le serrage dans le <a href="https://github.com/AurelTyson/centaurink/tree/main/hardware">modèle paramétrique</a>.',
+  'Your first drawing, Centaurink': 'Un premier dessin, Centaurink',
+  'Five steps to draw with a pen on the Elegoo Centauri Carbon 2.':
+    'Cinq étapes pour dessiner au stylo avec l’Elegoo Centauri Carbon 2.',
+  'Your first drawing': 'Un premier dessin',
+  'The <a style="color: inherit" href="../app/">generator</a> gives you three files. Copy them to a USB stick and run them in order, with levelling unticked.':
+    'Le <a style="color: inherit" href="../app/">générateur</a> donne trois fichiers. Copiez-les sur une clé USB et lancez-les dans l’ordre, nivellement décoché.',
+  'File 1, holder off': 'Fichier 1, sans support',
+  'File 2, holder on': 'Fichier 2, support posé',
+  'File 3, holder on': 'Fichier 3, support posé',
+  'The printer homes, then the bed goes down. The nozzle heats to 140 °C on the way: mind your fingers.':
+    'La machine fait son homing, puis le plateau descend. La buse chauffe à 140 °C au passage : attention aux doigts.',
+  'Tape the sheet down. Slip the clamp on from the front, then the carriage from above.':
+    'Fixez la feuille au ruban de masquage. Enfilez l’étrier par l’avant, puis le porte-stylo par le haut.',
+  'The head comes down over the sheet. Slide the pen until it just touches the paper, then tighten the thumbscrew.':
+    'La tête s’approche de la feuille. Glissez le stylo jusqu’à effleurer le papier, puis serrez la molette.',
+  'One lap around the frame without touching the paper, then the drawing.':
+    'Un tour du cadre sans toucher le papier, puis le dessin.',
+  'Take the holder off before any homing or print, or it will hit the door.':
+    'Retirez le support avant tout homing ou toute impression, sinon il tape la porte.',
+  '<b>Always start again from file 1</b> after switching the printer on, printing a part or cancelling a file. Without it, the head sets off from a wrong position.':
+    '<b>Repartez toujours du fichier 1</b> après avoir allumé la machine, imprimé une pièce ou annulé un fichier. Sans lui, la tête démarre d’une fausse position.',
+  'For your first try': 'Pour un premier essai',
+  'Run the three files without the holder, with a hand near the stop button.':
+    'Lancez les trois fichiers sans support, la main près du bouton d’arrêt.',
+  'The pen touches the lid?': 'Le stylo touche le couvercle ?',
+  'A 140 mm pen stands above the clamp. Take the lid off while you draw.':
+    'Un stylo de 140 mm dépasse de l’étrier. Retirez le couvercle le temps du dessin.',
+  'Between sessions': 'Entre deux séances',
+  'Loosen the thumbscrew and take the clamp off: PETG relaxes under pressure.':
+    'Desserrez la molette et retirez l’étrier : le PETG se détend sous pression.',
+  'How it works, Centaurink': 'Comprendre, Centaurink',
+  'How a printed pen holder and three G-code files turn the Centauri Carbon 2 into a pen plotter.':
+    'Comment un porte-stylo imprimé et trois fichiers G-code transforment la Centauri Carbon 2 en pen plotter.',
+  'The printer already knows how to follow lines. The rest is holding a pen without crushing it.':
+    'La machine sait déjà suivre des lignes. Le reste, c’est tenir un stylo sans l’écraser.',
+  'A5 fits, A4 does not': 'L’A5 passe, pas l’A4',
+  'The pen sits 51 mm ahead of the nozzle, so it cannot reach the strip at the back of the bed. It leaves 256 × 205 mm to draw on.':
+    'Le stylo est 51 mm devant la buse : il n’atteint pas la bande du fond du plateau. Il reste 256 × 205 mm pour dessiner.',
+  'The weight of the carriage does the pressing': 'C’est le poids du porte-stylo qui appuie',
+  'nozzle at 7 mm': 'buse à 7 mm',
+  'nozzle at 5 mm': 'buse à 5 mm',
+  'nozzle at 20 mm': 'buse à 20 mm',
+  'Why the holder goes on after homing': 'Pourquoi poser le support après le homing',
+  'To home, the head goes all the way to the front, where there is almost no room before the door. While drawing, it stays further back.':
+    'Pour le homing, la tête va tout à l’avant, où il reste très peu de place devant la porte. Pendant le dessin, elle reste plus en arrière.',
+  'Space between cover and door while homing': 'Espace entre le capot et la porte pendant le homing',
+  'What the holder adds in front of the cover': 'Ce que le support ajoute devant le capot',
+  'What the firmware imposes': 'Ce qu’impose le firmware',
+  'A pause inside a file freezes the printer': 'Une pause dans un fichier bloque la machine',
+  'A drawing stuck halfway': 'Un dessin arrêté en plein milieu',
+  Guide: 'Guide',
+  Setting: 'Réglage',
+  Travelling: 'Trajet',
+  '30%': '30 %',
+  '100%': '100 %',
+  'You set the pen with the nozzle 7 mm above the paper. The printer draws at 5 mm, so the carriage rides up 2 mm on its rail and rests on the tip. Small height errors disappear.':
+    'Le stylo se règle avec la buse à 7 mm du papier. La machine dessine à 5 mm : le porte-stylo remonte de 2 mm sur son rail et repose sur la pointe. Les petits défauts de hauteur disparaissent.',
 };

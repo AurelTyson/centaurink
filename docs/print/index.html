@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title data-t>Print the pen holder, Centaurink</title>
+    <meta
+      name="description"
+      content="STL files of the pen holder for the Elegoo Centauri Carbon 2, with print settings."
+      data-ta="content"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Print the pen holder, Centaurink" />
+    <meta
+      property="og:description"
+      content="STL files of the pen holder for the Elegoo Centauri Carbon 2, with print settings."
+    />
+    <meta property="og:url" content="https://aureltyson.github.io/centaurink/print/" />
+    <meta property="og:image" content="https://aureltyson.github.io/centaurink/img/demo.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340d6'/%3E%3Cpath d='M16 27l-5-9 2-12h6l2 12z' fill='%23fff'/%3E%3Cpath d='M16 27l-5-9h10z' fill='%23ff6a2b'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../site.css" />
+    <style>
+      .head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        align-items: end;
+        gap: 20px 40px;
+        padding-bottom: 0;
+        padding-right: 0;
+        overflow: hidden;
+      }
+      .head .txt {
+        padding-bottom: clamp(40px, 5vw, 72px);
+      }
+      .head .btn {
+        margin-top: 28px;
+      }
+      .head small {
+        display: block;
+        margin-top: 12px;
+        font-size: 15px;
+        color: #e6eaff;
+      }
+      .head img {
+        width: 100%;
+        max-width: none;
+        margin-top: -60px;
+      }
+      .set {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px clamp(28px, 5vw, 76px);
+        margin: 0;
+      }
+      .set dt {
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .set dd {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .band.set-b {
+        padding-block: 34px;
+      }
+      #parts {
+        list-style: none;
+        margin: 30px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px 36px;
+      }
+      #parts li {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #parts .pic {
+        height: 260px;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 20px;
+      }
+      #parts .pic img {
+        max-height: 100%;
+        object-fit: contain;
+        object-position: left bottom;
+      }
+      #parts p {
+        margin: 6px 0 8px;
+      }
+      #parts small {
+        font-size: 15px;
+        color: var(--soft);
+        margin-bottom: 16px;
+      }
+      #parts .btn {
+        margin-top: auto;
+      }
+      details {
+        border-top: 1px solid var(--line);
+      }
+      details:last-of-type {
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 19px;
+        padding: 16px 0;
+      }
+      details p {
+        padding: 0 0 20px;
+      }
+      @media (max-width: 760px) {
+        .head {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        .head .txt {
+          padding: 0 18px 0 0;
+        }
+        .head img {
+          width: 118%;
+          margin: -20px 0 0 -6%;
+        }
+        #parts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #parts .pic {
+          height: 210px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <nav class="nav">
+        <a class="logo" href="../">Centaurink</a>
+        <div class="links">
+          <a href="../print/" aria-current="page" data-t>Print</a>
+          <a href="../guide/" data-t>Guide</a>
+          <a href="../how/" data-t>How it works</a>
+          <a href="https://github.com/AurelTyson/centaurink">GitHub</a>
+        </div>
+        <span class="lang"
+          ><a href="?lang=en" data-lang="en" lang="en">EN</a><a href="?lang=fr" data-lang="fr" lang="fr">FR</a></span
+        >
+        <a class="btn go" style="color: #1d0b00" href="../app/" data-t>Make a drawing</a>
+      </nav>
+      <div class="head">
+        <div class="txt">
+          <h1 data-t>Print the holder</h1>
+          <p data-t>Three parts, all on one plate. No screw or nut to buy: the thumbscrew is printed too.</p>
+          <a class="btn go" href="https://github.com/AurelTyson/centaurink/raw/main/hardware/stl/plate.stl" data-t
+            >Download the plate (STL)</a
+          >
+          <small data-t>62 g at most, 104 × 56 × 94 mm</small>
+        </div>
+        <img
+          src="../img/parts/plate.webp"
+          alt="The three parts laid out on the bed"
+          data-ta="alt"
+          width="1200"
+          height="900"
+        />
+      </div>
+    </header>
+    <main>
+      <section class="band set-b" aria-label="Print settings" data-ta="aria-label">
+        <dl class="in set">
+          <div>
+            <dt data-t>Material</dt>
+            <dd>PETG</dd>
+          </div>
+          <div>
+            <dt data-t>Layers</dt>
+            <dd data-t>0.2 mm</dd>
+          </div>
+          <div>
+            <dt data-t>Walls</dt>
+            <dd>4</dd>
+          </div>
+          <div>
+            <dt data-t>Infill</dt>
+            <dd data-t>30%</dd>
+          </div>
+          <div>
+            <dt data-t>Thumbscrew infill</dt>
+            <dd data-t>100%</dd>
+          </div>
+          <div>
+            <dt data-t>Supports</dt>
+            <dd data-t>None</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="band tint">
+        <div class="in">
+          <h2 data-t>One part at a time</h2>
+          <ul id="parts">
+            <li>
+              <div class="pic"><img src="../img/parts/clamp.webp" alt="" style="width: 62%" loading="lazy" /></div>
+              <h3 data-t>Clamp</h3>
+              <p data-t>Grips the cover of the toolhead.</p>
+              <small><span class="nw">68 × 44 × 94 mm</span>, <span class="nw" data-t>31 g at most</span></small>
+              <a class="btn" href="https://github.com/AurelTyson/centaurink/raw/main/hardware/stl/clamp.stl" data-t
+                >Download the STL</a
+              >
+            </li>
+            <li>
+              <div class="pic"><img src="../img/parts/carriage.webp" alt="" style="width: 44%" loading="lazy" /></div>
+              <h3 data-t>Carriage</h3>
+              <p data-t>Slides on the clamp and holds pens from 7 to 10.5 mm.</p>
+              <small><span class="nw">26 × 24 × 46 mm</span>, <span class="nw" data-t>26 g at most</span></small>
+              <a class="btn" href="https://github.com/AurelTyson/centaurink/raw/main/hardware/stl/carriage.stl" data-t
+                >Download the STL</a
+              >
+            </li>
+            <li>
+              <div class="pic"><img src="../img/parts/screw.webp" alt="" style="width: 46%" loading="lazy" /></div>
+              <h3 data-t>Thumbscrew</h3>
+              <p data-t>Locks the pen, by hand.</p>
+              <small><span class="nw">Ø 24 × 19 mm</span>, <span class="nw" data-t>5 g at most</span></small>
+              <a class="btn" href="https://github.com/AurelTyson/centaurink/raw/main/hardware/stl/screw.stl" data-t
+                >Download the STL</a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="band">
+        <div class="in">
+          <h2 style="margin-bottom: 20px" data-t>If it does not fit</h2>
+          <details>
+            <summary data-t>The thumbscrew is stiff or loose</summary>
+            <p data-t>Print it again on its own, at 98% in X and Y if it is stiff, at 101% if it is loose.</p>
+          </details>
+          <details>
+            <summary data-t>The clamp does not match the cover</summary>
+            <p data-t>
+              The cover should be 61 mm wide, with 37.4 mm from the nozzle to the front face and 106.6 mm from the
+              nozzle tip to the top. If yours differs, change these dimensions in the model.
+            </p>
+          </details>
+          <details>
+            <summary data-t>The clamp slips or is too tight</summary>
+            <p data-t>
+              A single parameter sets the grip in the
+              <a href="https://github.com/AurelTyson/centaurink/tree/main/hardware">parametric model</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="in">
+        <p data-t><b>Use at your own risk.</b> Hobby project, not affiliated with Elegoo.</p>
+      </div>
+    </footer>
+    <script src="../fr.js"></script>
+    <script src="../i18n.js"></script>
+    <script>
+      I18N.page();
+    </script>
+  </body>
+</html>

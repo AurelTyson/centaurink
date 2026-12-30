@@ -15,7 +15,7 @@ for (const f of ['demo.js', 'app/app.js'])
     );
     texts.slice(0, call === 'locn' ? 2 : 1).forEach((t) => used.add(t));
   }
-for (const f of ['index.html', 'app/index.html']) {
+for (const f of ['index.html', 'print/index.html', 'guide/index.html', 'how/index.html', 'app/index.html']) {
   const html = read(f).replace(/\s+/g, ' ').replace(/ >/g, '>');
   for (const m of html.matchAll(/<(\w+)[^>]* data-t>/g)) {
     const from = m.index + m[0].length;
@@ -41,6 +41,13 @@ test('no translation is left over', () => {
   const code = read('app/core.js') + read('app/app.js');
   assert.deepEqual(
     byName.filter((t) => !code.includes(t)),
+    [],
+  );
+});
+test('the French texts do not use the informal address', () => {
+  const informal = /(?<!\p{L})(tu|te|toi|ton|ta|tes|tien|tienne)(?!\p{L})/iu;
+  assert.deepEqual(
+    Object.values(FR).filter((t) => informal.test(t)),
     [],
   );
 });

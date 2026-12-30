@@ -1,4 +1,4 @@
-"""Copies the parts into docs/model.json, for the 3D demo and its STL downloads."""
+"""Copies the parts into docs/model.json, for the 3D demo."""
 import json
 from pathlib import Path
 
@@ -8,10 +8,8 @@ import pen_holder as ph
 
 path = Path(__file__).parent.parent / "docs" / "model.json"
 model = json.loads(path.read_text())
-c = ph.clamp()
-gauge = c.intersect(ph.box(-60, 60, -60, 5, ph.TOP - 16, ph.TOP + 1)).clean()
 
-for name, part in {"clamp": ph.solid(c), "carriage": ph.carriage(), "screw": ph.screw(), "gauge": ph.solid(gauge)}.items():
+for name, part in {"clamp": ph.solid(ph.clamp()), "carriage": ph.carriage(), "screw": ph.screw()}.items():
     g = part.to_mesh()
     # Hundredths of a millimetre with one decimal, then weld what fell on the same point
     points = np.round(np.asarray(g.vert_properties)[:, :3].astype(float) * 100, 1)

@@ -2,7 +2,7 @@
 
 Turn your Elegoo Centauri Carbon 2 into a pen plotter: a pen holder you print yourself, and a web page that turns text, photos and SVG files into G-code.
 
-**[See the 3D demo](https://aureltyson.github.io/centaurink/)** · **[Make a drawing](https://aureltyson.github.io/centaurink/app/)**
+**[Visit the site](https://aureltyson.github.io/centaurink/)** · **[Make a drawing](https://aureltyson.github.io/centaurink/app/)**
 
 ![The pen holder fitted on the Centauri Carbon 2 toolhead, in the 3D demo](docs/img/demo.jpg)
 
@@ -17,11 +17,10 @@ The site is in English and French. The holder has been printed in PETG and used 
 
 ## Print the holder
 
-Files are in [`hardware/stl`](hardware/stl), already in print position. Start with PETG, 0.2 mm layers, 4 walls, 30% infill (100% for the screw) and no supports.
+Files are on the [print page](https://aureltyson.github.io/centaurink/print/) and in [`hardware/stl`](hardware/stl), already in print position. Start with PETG, 0.2 mm layers, 4 walls, 30% infill (100% for the screw) and no supports.
 
 | File | Part | Size | Weight at most |
 |---|---|---|---|
-| `gauge.stl` | Test gauge: print it first, it checks the fit on your cover | 68 × 43 × 16 mm | 14 g |
 | `clamp.stl` | Clamp, caps the toolhead cover | 68 × 44 × 94 mm | 31 g |
 | `carriage.stl` | Carriage, holds pens from 7 to 10.5 mm | 26 × 24 × 46 mm | 26 g |
 | `screw.stl` | Thumbscrew | Ø 24 × 19 mm | 5 g |
@@ -33,7 +32,7 @@ If the thumbscrew is stiff, print it again on its own at 98% in X and Y.
 
 ![A card with a text and a photo turned into a line sketch, in the generator](docs/img/app.jpg)
 
-Lay out your sheet in the [generator](https://aureltyson.github.io/centaurink/app/), download the zip and copy its G-code files to a USB stick. Run them in order, on the same side of the plate and with levelling unticked:
+The [guide](https://aureltyson.github.io/centaurink/guide/) shows each step in pictures. Lay out your sheet in the [generator](https://aureltyson.github.io/centaurink/app/), download the zip and copy its G-code files to a USB stick. Run them in order, on the same side of the plate and with levelling unticked:
 
 | File | Holder | What happens |
 |---|---|---|
@@ -67,7 +66,9 @@ npm test      # geometry, G-code limits, translations
 
 | Path | Content |
 |---|---|
-| `docs/index.html`, `docs/demo.js` | 3D demo |
+| `docs/index.html`, `docs/demo.js` | Home page, with the 3D demo |
+| `docs/print`, `docs/guide`, `docs/how` | Parts to download, steps of a drawing, how it works |
+| `docs/site.css` | Styles of these four pages |
 | `docs/app/app.js` | Interface of the generator |
 | `docs/app/core.js` | Fonts, tracing, stroke order, G-code. No DOM, so it also runs in Node |
 | `docs/app/ml.js` | Runs the two networks with TensorFlow.js |
@@ -82,7 +83,7 @@ python hardware/pen_holder.py    # writes hardware/stl
 python hardware/check.py         # fits, clearances, thread, overhangs
 ```
 
-The demo page has its own copy of the parts. `python hardware/update_demo.py` refreshes it.
+The 3D demo has its own copy of the parts, `python hardware/update_demo.py` refreshes it. The pictures in `docs/img/parts` and `docs/img/steps` are renders of the same model: that script does not redo them.
 
 ## Licence
 

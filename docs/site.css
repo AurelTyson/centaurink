@@ -1,0 +1,211 @@
+/* Shared by the home page and the print, guide and how pages. The generator in app/ has its own styles */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0c1022);
+  --ink: light-dark(#10142b, #eef0fb);
+  --soft: light-dark(#545a78, #a9b0d0);
+  --line: light-dark(#d5d9ea, #2b3358);
+  --cobalt: light-dark(#2340d6, #1a2f9e);
+  --link: light-dark(#2340d6, #9fb0ff);
+  --orange: #ff6a2b;
+  --tint: light-dark(#eef1ff, #141a38);
+  --side: max(18px, 5vw, calc(50vw - 640px));
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.55 'Schibsted Grotesk',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+p {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+a {
+  color: var(--link);
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.nw {
+  white-space: nowrap;
+}
+.band {
+  padding: clamp(40px, 6vw, 84px) var(--side);
+}
+.tint {
+  background: var(--tint);
+}
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.btn,
+button {
+  font:
+    700 17px/1.2 'Schibsted Grotesk',
+    system-ui,
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 8px 22px;
+  border-radius: 9px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn.go {
+  background: var(--orange);
+  color: #1d0b00;
+}
+.btn.line {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Top of every page */
+.top {
+  background: var(--cobalt);
+  color: #fff;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  padding: 16px var(--side);
+}
+.nav a {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.nav .logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+.nav .links {
+  display: flex;
+  gap: 28px;
+}
+.nav .links a {
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 7px;
+}
+.nav .links a:hover,
+.nav a[aria-current] {
+  text-decoration-color: var(--orange);
+}
+.nav .lang {
+  display: flex;
+}
+.nav .lang a {
+  min-width: 40px;
+  justify-content: center;
+  color: #cdd5ff;
+}
+.nav .lang a[aria-current] {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: underline var(--orange) 2px;
+  text-underline-offset: 7px;
+}
+.head {
+  padding: clamp(26px, 4vw, 56px) var(--side) clamp(40px, 6vw, 76px);
+}
+.head p {
+  margin-top: 18px;
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.45;
+  color: #e6eaff;
+  max-width: 46ch;
+}
+.risk {
+  border: 2px solid var(--orange);
+  border-radius: 9px;
+  padding: 14px 18px;
+}
+footer {
+  padding: 26px var(--side) 34px;
+  font-size: 15px;
+  color: var(--soft);
+}
+footer p {
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .nav {
+    padding-block: 10px 6px;
+    gap: 0 14px;
+  }
+  .nav .btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 15px;
+    order: 1;
+  }
+  .nav .lang {
+    order: 2;
+  }
+  .nav .lang a {
+    min-width: 32px;
+  }
+  .nav .links {
+    order: 9;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
